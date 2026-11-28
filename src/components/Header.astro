@@ -1,8 +1,10 @@
 ---
 import BrandLogo from '@/components/BrandLogo.astro';
+import { APPS } from '@/data/apps';
 import { CONTACT, NAV_LINKS } from '@/data/site';
 
 const currentPath = Astro.url.pathname;
+const isProjectsActive = currentPath.startsWith('/apps');
 ---
 
 <header
@@ -12,24 +14,80 @@ const currentPath = Astro.url.pathname;
     <BrandLogo size="md" />
 
     <nav aria-label="Main navigation" class="hidden items-center gap-1 md:flex">
+      <!-- Common Projects Dropdown Tab -->
+      <details id="projects-dropdown" class="relative group">
+        <summary
+          aria-current={isProjectsActive ? 'page' : undefined}
+          class={`flex cursor-pointer list-none items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-medium transition-colors select-none [&::-webkit-details-marker]:hidden ${
+            isProjectsActive
+              ? 'bg-[var(--accent-soft)] text-[var(--accent)]'
+              : 'text-[var(--text-muted)] hover:bg-[var(--surface-elevated)] hover:text-[var(--text)]'
+          }`}
+        >
+          <span>Projects</span>
+          <svg
+            class="h-3.5 w-3.5 transition-transform duration-150 group-open:rotate-180"
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="m6 9 6 6 6-6"></path>
+          </svg>
+        </summary>
+
+        <div
+          class="absolute left-0 mt-2 w-72 rounded-xl border border-[var(--border-strong)] bg-[var(--surface)] p-2 shadow-xl"
+        >
+          <a
+            href="/apps"
+            class="flex items-center justify-between rounded-lg px-3 py-2 text-xs font-semibold text-[var(--text)] transition-colors hover:bg-[var(--surface-elevated)] hover:text-[var(--accent)]"
+          >
+            <span>All Projects</span>
+            <span class="rounded-full bg-[var(--accent-soft)] px-2 py-0.5 font-mono text-[11px] text-[var(--accent)]">
+              {APPS.length}
+            </span>
+          </a>
+
+          <div class="my-1.5 border-t border-[var(--border)]"></div>
+
+          <div class="space-y-0.5">
+            {
+              APPS.map((app) => {
+                const activeItem = currentPath.startsWith(app.detailUrl);
+                return (
+                  <a
+                    href={app.detailUrl}
+                    aria-current={activeItem ? 'page' : undefined}
+                    class={`block rounded-lg px-3 py-2 transition-colors ${
+                      activeItem
+                        ? 'bg-[var(--accent-soft)] text-[var(--accent)]'
+                        : 'hover:bg-[var(--surface-elevated)]'
+                    }`}
+                  >
+                    <p class="text-sm font-semibold text-[var(--text)]">{app.name}</p>
+                    <p class="text-[11px] text-[var(--text-muted)]">{app.platformLabel}</p>
+                  </a>
+                );
+              })
+            }
+          </div>
+        </div>
+      </details>
+
       {
-        NAV_LINKS.map((link) => {
-          const isActive =
-            link.href === '/apps/garage-pos' && currentPath.startsWith('/apps/garage-pos');
-          return (
-            <a
-              href={link.href}
-              aria-current={isActive ? 'page' : undefined}
-              class={`rounded-lg px-3 py-1.5 text-sm font-medium transition-colors ${
-                isActive
-                  ? 'bg-[var(--accent-soft)] text-[var(--accent)]'
-                  : 'text-[var(--text-muted)] hover:bg-[var(--surface-elevated)] hover:text-[var(--text)]'
-              }`}
-            >
-              {link.label}
-            </a>
-          );
-        })
+        NAV_LINKS.map((link) => (
+          <a
+            href={link.href}
+            class="rounded-lg px-3 py-1.5 text-sm font-medium text-[var(--text-muted)] transition-colors hover:bg-[var(--surface-elevated)] hover:text-[var(--text)]"
+          >
+            {link.label}
+          </a>
+        ))
       }
     </nav>
 
@@ -135,6 +193,30 @@ const currentPath = Astro.url.pathname;
     class="hidden border-t border-[var(--border)] bg-[var(--surface)] px-4 py-3 md:hidden"
   >
     <nav aria-label="Mobile navigation" class="flex flex-col gap-1">
+      <p class="px-3 pt-1 text-[11px] font-mono font-semibold uppercase tracking-wider text-[var(--text-muted)]">
+        Projects
+      </p>
+      <a
+        href="/apps"
+        data-mobile-link
+        class="rounded-lg px-3 py-2 text-sm font-semibold text-[var(--accent)] hover:bg-[var(--surface-elevated)]"
+      >
+        All Projects ({APPS.length})
+      </a>
+      {
+        APPS.map((app) => (
+          <a
+            href={app.detailUrl}
+            data-mobile-link
+            class="rounded-lg px-3 py-1.5 pl-5 text-sm text-[var(--text)] hover:bg-[var(--surface-elevated)]"
+          >
+            {app.name}
+          </a>
+        ))
+      }
+
+      <div class="my-1.5 border-t border-[var(--border)]"></div>
+
       {
         NAV_LINKS.map((link) => (
           <a
@@ -170,6 +252,20 @@ const currentPath = Astro.url.pathname;
         } catch {}
       });
     });
+
+    const projectsDropdown = document.getElementById('projects-dropdown');
+    if (projectsDropdown) {
+      document.addEventListener('click', (e) => {
+        if (projectsDropdown.open && !projectsDropdown.contains(e.target)) {
+          projectsDropdown.open = false;
+        }
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && projectsDropdown.open) {
+          projectsDropdown.open = false;
+        }
+      });
+    }
 
     const menuBtn = document.getElementById('mobile-menu-btn');
     const mobileMenu = document.getElementById('mobile-menu');

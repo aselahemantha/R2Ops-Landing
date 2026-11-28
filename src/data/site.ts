@@ -69,8 +69,6 @@ export const UPWORK_PROFILE = {
 } as const;
 
 export const NAV_LINKS = [
-  { label: 'Apps', href: '/#apps' },
-  { label: 'Garage POS', href: '/apps/garage-pos' },
   { label: 'Upwork', href: '/#upwork' },
   { label: 'Contact', href: '/#contact' },
 ] as const;

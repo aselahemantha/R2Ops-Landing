@@ -4,8 +4,11 @@ Static portfolio, dedicated app detail pages with 4-screenshot carousels, **Gara
 
 ## Pages Included
 
-- `/` — Main R2Ops landing page (Apps showcase, Garage POS overview, Upwork profile, Contact)
+- `/` — Main R2Ops landing page (Projects grid, Upwork profile, Contact)
+- `/apps` — All Projects directory page
 - `/apps/garage-pos` — Garage POS Frontend (`Garage-Pos-FE`), REST Backend (`Garage-Pos-BE` `/api/v1`), Android Mobile (`GaragePosMobile`) + 4-screenshot carousel
+
+> **Adding a new project:** Add an entry to `APPS` inside `src/data/apps.ts` — it will automatically appear in the common `Projects` navbar dropdown, `/apps`, the homepage grid, and the footer.
 - `/apps/lumi` — Lumi (`com.nebulatech.lumi`) product page + 4-screenshot carousel
 - `/apps/installment-pulse` — InstallmentPulse (`com.nebulatech.installmentpulse`) product page + 4-screenshot carousel
 - `/apps/exotics-lanka` — Exotics.lk marketplace showcase + 4-screenshot carousel

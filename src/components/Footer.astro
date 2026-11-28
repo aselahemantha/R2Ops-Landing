@@ -1,5 +1,6 @@
 ---
 import BrandLogo from '@/components/BrandLogo.astro';
+import { APPS } from '@/data/apps';
 import { CONTACT, SITE } from '@/data/site';
 
 const privacyLinks = [
@@ -18,7 +19,7 @@ const privacyLinks = [
         <BrandLogo size="md" showTagline={true} />
         <p class="max-w-sm text-sm leading-relaxed text-[var(--text-muted)]">
           Independent software engineering studio by <strong class="text-[var(--text)]">{SITE.founder}</strong>.
-          Building privacy-first Android apps, workshop POS platforms, and lean static web architectures.
+          Building privacy-first Android apps, full-stack business platforms, and lean static web architectures.
         </p>
         <div class="inline-flex items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--surface-elevated)] px-3 py-1 text-xs font-mono text-[var(--text-muted)]">
           <span class="h-2 w-2 rounded-full bg-emerald-500"></span>
@@ -27,12 +28,22 @@ const privacyLinks = [
       </div>
 
       <div class="md:col-span-2 space-y-3">
-        <h2 class="text-xs font-semibold uppercase tracking-wider text-[var(--text)]">Studio</h2>
+        <h2 class="text-xs font-semibold uppercase tracking-wider text-[var(--text)]">Projects</h2>
         <ul class="space-y-2 text-sm text-[var(--text-muted)]">
-          <li><a href="/#apps" class="hover:text-[var(--accent)] transition-colors">Apps Showcase</a></li>
-          <li><a href="/apps/garage-pos" class="hover:text-[var(--accent)] transition-colors">Garage POS</a></li>
-          <li><a href="/#upwork" class="hover:text-[var(--accent)] transition-colors">Upwork Profile</a></li>
-          <li><a href="/#contact" class="hover:text-[var(--accent)] transition-colors">Contact</a></li>
+          <li>
+            <a href="/apps" class="font-medium text-[var(--text)] hover:text-[var(--accent)] transition-colors">
+              All Projects
+            </a>
+          </li>
+          {
+            APPS.map((app) => (
+              <li>
+                <a href={app.detailUrl} class="hover:text-[var(--accent)] transition-colors">
+                  {app.name}
+                </a>
+              </li>
+            ))
+          }
         </ul>
       </div>
 
@@ -56,6 +67,11 @@ const privacyLinks = [
       <div class="md:col-span-2 space-y-3">
         <h2 class="text-xs font-semibold uppercase tracking-wider text-[var(--text)]">Connect</h2>
         <ul class="space-y-2 text-sm text-[var(--text-muted)]">
+          <li>
+            <a href="/#upwork" class="hover:text-[var(--accent)] transition-colors">
+              Upwork Overview
+            </a>
+          </li>
           <li>
             <a
               href={`mailto:${CONTACT.email}`}

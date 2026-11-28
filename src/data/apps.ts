@@ -22,7 +22,6 @@ export interface AppItem {
   repoUrls: { label: string; url: string }[];
   screenshotOrientation: 'landscape' | 'portrait';
   screenshots: ScreenshotItem[];
-  featured?: boolean;
 }
 
 export const APPS: AppItem[] = [
@@ -83,7 +82,6 @@ export const APPS: AppItem[] = [
         caption: 'Revenue trends with Recharts plus customer live progress links via /track/:token.',
       },
     ],
-    featured: true,
   },
   {
     slug: 'lumi',
