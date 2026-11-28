@@ -135,7 +135,6 @@ const isPlaceholder = screenshots.every((s) => s.src.endsWith('.svg'));
                   </span>
                   <h3 class="text-xl font-bold text-[var(--text)] sm:text-2xl">{shot.title}</h3>
                   <p class="text-sm leading-relaxed text-[var(--text-muted)]">{shot.caption}</p>
-                  <p class="font-mono text-xs text-[var(--text-muted)]">{shot.src}</p>
                 </div>
               </div>
             ) : (
@@ -146,7 +145,7 @@ const isPlaceholder = screenshots.every((s) => s.src.endsWith('.svg'));
                     <span class="h-2.5 w-2.5 rounded-full bg-amber-400/75" />
                     <span class="h-2.5 w-2.5 rounded-full bg-emerald-500/75" />
                     <span class="ml-3 truncate font-mono text-[11px] text-slate-400">
-                      {shot.title} · {shot.src}
+                      {shot.title}
                     </span>
                   </div>
                   <img

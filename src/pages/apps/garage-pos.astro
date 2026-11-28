@@ -1,75 +1,67 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import ScreenshotCarousel from '@/components/ScreenshotCarousel.astro';
-import { APPS, GARAGE_POS_DETAILS } from '@/data/apps';
+import { APPS } from '@/data/apps';
 import { CONTACT } from '@/data/site';
 
-const garageApp = APPS.find((app) => app.slug === 'garage-pos')!;
+const app = APPS.find((item) => item.slug === 'garage-pos')!;
 ---
 
 <BaseLayout
-  title="Garage POS — Frontend, Backend & Android Architecture | R2Ops"
-  description="Detailed technical overview of Garage POS by R2Ops: React 18 workshop frontend, /api/v1 REST backend, RBAC, inventory, billing, WhatsApp tracking, and Kotlin Compose Android app."
-  canonicalPath="/apps/garage-pos"
+  title={`${app.name} — ${app.tagline} | R²Ops`}
+  description={app.description}
+  canonicalPath={app.detailUrl}
 >
-  <!-- Header Banner -->
+  <!-- Hero -->
   <section class="border-b border-[var(--border)] bg-engineering-grid">
     <div class="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16">
       <nav aria-label="Breadcrumb" class="mb-5 flex items-center gap-2 text-xs text-[var(--text-muted)]">
         <a href="/" class="hover:text-[var(--accent)]">Home</a>
         <span>/</span>
-        <a href="/#apps" class="hover:text-[var(--accent)]">Apps</a>
+        <a href="/apps" class="hover:text-[var(--accent)]">Apps</a>
         <span>/</span>
-        <span class="text-[var(--text)] font-medium">Garage POS</span>
+        <span class="text-[var(--text)] font-medium">{app.name}</span>
       </nav>
 
       <div class="flex flex-wrap items-center gap-2.5">
         <span class="rounded-full bg-[var(--accent-soft)] px-3 py-1 text-xs font-semibold text-[var(--accent)]">
-          Full-Stack Automotive POS
+          {app.platformLabel}
         </span>
-        <span class="rounded-full border border-[var(--border)] bg-[var(--surface)] px-3 py-1 font-mono text-xs text-[var(--text-muted)]">
-          FE + BE + Android
+        <span class="rounded-full border border-[var(--border)] bg-[var(--surface)] px-3 py-1 text-xs font-medium text-emerald-500">
+          {app.badge}
         </span>
       </div>
 
       <h1 class="mt-4 max-w-3xl text-3xl font-bold tracking-tight text-[var(--text)] sm:text-5xl">
-        {GARAGE_POS_DETAILS.title}
+        {app.name} — {app.tagline}
       </h1>
       <p class="mt-4 max-w-2xl text-base leading-relaxed text-[var(--text-muted)]">
-        {GARAGE_POS_DETAILS.subtitle}
+        {app.description}
       </p>
 
       <div class="mt-7 flex flex-wrap gap-3">
-        <a
-          href="https://garage-pos-fe.vercel.app/"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="inline-flex items-center gap-2 rounded-xl bg-[var(--accent)] px-4 py-2.5 text-xs font-semibold text-[var(--accent-fg)] transition-opacity hover:opacity-90"
-        >
-          Live Demo ↗
-        </a>
-        <a
-          href={GARAGE_POS_DETAILS.frontend.repoUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="inline-flex items-center gap-2 rounded-xl border border-[var(--border-strong)] bg-[var(--surface)] px-4 py-2.5 text-xs font-semibold text-[var(--text)] transition-colors hover:border-[var(--accent)]"
-        >
-          Frontend Repo (GitHub) ↗
-        </a>
-        <a
-          href={GARAGE_POS_DETAILS.mobile.repoUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="inline-flex items-center gap-2 rounded-xl border border-[var(--border-strong)] bg-[var(--surface)] px-4 py-2.5 text-xs font-semibold text-[var(--text)] transition-colors hover:border-[var(--accent)]"
-        >
-          Android Mobile Repo ↗
-        </a>
-        <a
-          href="/privacy/garage-pos"
-          class="inline-flex items-center gap-2 rounded-xl border border-[var(--border)] bg-[var(--surface-elevated)] px-4 py-2.5 text-xs font-semibold text-[var(--text)] transition-colors hover:text-[var(--accent)]"
-        >
-          Garage POS Privacy Policy &rarr;
-        </a>
+        {
+          app.liveUrl && (
+            <a
+              href={app.liveUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 rounded-xl bg-[var(--accent)] px-4 py-2.5 text-xs font-semibold text-[var(--accent-fg)] transition-opacity hover:opacity-90"
+            >
+              Open Live Demo ↗
+            </a>
+          )
+        }
+        {
+          app.privacyUrl && (
+            <a
+              href={app.privacyUrl}
+              class="inline-flex items-center gap-2 rounded-xl border border-[var(--border-strong)] bg-[var(--surface)] px-4 py-2.5 text-xs font-semibold text-[var(--text)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
+            >
+              Privacy Policy &rarr;
+            </a>
+          )
+        }
       </div>
     </div>
   </section>
@@ -77,245 +69,76 @@ const garageApp = APPS.find((app) => app.slug === 'garage-pos')!;
   <!-- 4-Screenshot Carousel -->
   <ScreenshotCarousel
     id="garage-pos-screenshots"
-    appName="Garage POS"
-    screenshots={garageApp.screenshots}
-    orientation={garageApp.screenshotOrientation}
+    appName={app.name}
+    screenshots={app.screenshots}
+    orientation={app.screenshotOrientation}
     folderPath="public/screenshots/garage-pos/"
   />
 
-  <!-- System Topology -->
+  <!-- Everyday Features Grid -->
   <section class="border-b border-[var(--border)]">
     <div class="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16">
-      <h2 class="text-2xl font-bold text-[var(--text)]">System Architecture Overview</h2>
-      <p class="mt-2 max-w-2xl text-sm text-[var(--text-muted)]">
-        All clients talk to a single versioned REST contract (<code class="font-mono text-[var(--accent)]">/api/v1</code>)
-        with token-refreshed authentication, transactional invoicing, and public customer status tracking.
-      </p>
-
-      <div class="mt-8 grid gap-4 md:grid-cols-3">
-        <div class="surface-card rounded-xl p-5">
-          <p class="font-mono text-xs font-semibold text-[var(--accent)]">CLIENT 1 · WEB DESK</p>
-          <h3 class="mt-1 text-lg font-bold text-[var(--text)]">Garage-Pos-FE</h3>
-          <p class="mt-2 text-xs leading-relaxed text-[var(--text-muted)]">
-            React 18 + Vite SPA served behind reverse proxy / Vercel rewrites (<code class="font-mono">/api/*</code>),
-            handling front-desk job intake, barcode scanning, invoice printing, and EOD charts.
-          </p>
-        </div>
-
-        <div class="surface-card rounded-xl border-[var(--accent)]/40 p-5">
-          <p class="font-mono text-xs font-semibold text-emerald-500">CORE · REST API BACKEND</p>
-          <h3 class="mt-1 text-lg font-bold text-[var(--text)]">Garage-Pos-BE</h3>
-          <p class="mt-2 text-xs leading-relaxed text-[var(--text-muted)]">
-            Versioned <code class="font-mono">/api/v1</code> backend ({GARAGE_POS_DETAILS.apiBaseNote}) enforcing RBAC,
-            JWT Bearer + <code class="font-mono">httpOnly</code> refresh cookies, and atomic stock &amp; cash ledgers.
-          </p>
-        </div>
-
-        <div class="surface-card rounded-xl p-5">
-          <p class="font-mono text-xs font-semibold text-[var(--accent)]">CLIENT 2 · WORKSHOP FLOOR</p>
-          <h3 class="mt-1 text-lg font-bold text-[var(--text)]">GaragePosMobile</h3>
-          <p class="mt-2 text-xs leading-relaxed text-[var(--text-muted)]">
-            Native Android Kotlin + Jetpack Compose app (<code class="font-mono">com.nebulatech.garagepos</code>) with
-            Retrofit, PersistentCookieJar, and role-specific Mechanic &amp; Owner screens.
-          </p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Frontend Detail -->
-  <section id="frontend" class="scroll-mt-20 border-b border-[var(--border)] bg-[var(--surface)]/40">
-    <div class="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16">
-      <div class="grid gap-10 lg:grid-cols-12">
-        <div class="lg:col-span-5">
-          <p class="font-mono text-xs font-semibold uppercase tracking-wider text-[var(--accent)]">
-            Frontend Architecture (FE)
-          </p>
-          <h2 class="mt-2 text-2xl font-bold text-[var(--text)] sm:text-3xl">
-            {GARAGE_POS_DETAILS.frontend.name}
-          </h2>
-          <p class="mt-3 text-sm leading-relaxed text-[var(--text-muted)]">
-            {GARAGE_POS_DETAILS.frontend.summary}
-          </p>
-
-          <h3 class="mt-6 text-xs font-semibold uppercase tracking-wider text-[var(--text)]">
-            Frontend Tech Stack
-          </h3>
-          <ul class="mt-3 grid gap-2 text-xs font-mono text-[var(--text-muted)]">
-            {
-              GARAGE_POS_DETAILS.frontend.stack.map((item) => (
-                <li class="surface-card rounded-lg px-3 py-2 text-[var(--text)]">{item}</li>
-              ))
-            }
-          </ul>
-        </div>
-
-        <div class="lg:col-span-7 space-y-4">
-          <div class="surface-card rounded-2xl p-6">
-            <h3 class="text-base font-bold text-[var(--text)]">Implemented Web Capabilities</h3>
-            <ul class="mt-4 space-y-3 text-sm text-[var(--text-muted)]">
-              {
-                GARAGE_POS_DETAILS.frontend.features.map((feat) => (
-                  <li class="flex items-start gap-2.5">
-                    <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent)]" />
-                    <span>{feat}</span>
-                  </li>
-                ))
-              }
-            </ul>
-          </div>
-
-          <div class="surface-card rounded-2xl p-6">
-            <h3 class="text-base font-bold text-[var(--text)]">Web Routes &amp; Customer Tracking Flow</h3>
-            <div class="mt-3 grid gap-2 sm:grid-cols-2 font-mono text-xs text-[var(--text-muted)]">
-              <div class="surface-elevated rounded-lg p-3">
-                <span class="text-[var(--accent)]">/</span> &middot; Live Job Board
-              </div>
-              <div class="surface-elevated rounded-lg p-3">
-                <span class="text-[var(--accent)]">/jobs/new</span> &amp; <span class="text-[var(--accent)]">/jobs/:id</span>
-              </div>
-              <div class="surface-elevated rounded-lg p-3">
-                <span class="text-[var(--accent)]">/invoices</span> &amp; <span class="text-[var(--accent)]">/cash</span>
-              </div>
-              <div class="surface-elevated rounded-lg p-3">
-                <span class="text-[var(--accent)]">/inventory</span> &amp; <span class="text-[var(--accent)]">/catalog</span>
-              </div>
-              <div class="surface-elevated rounded-lg p-3">
-                <span class="text-[var(--accent)]">/vehicles/:id</span> &amp; <span class="text-[var(--accent)]">/customers</span>
-              </div>
-              <div class="surface-elevated rounded-lg p-3">
-                <span class="text-emerald-500">/track/:token</span> &middot; Public Status
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Backend Detail -->
-  <section id="backend-api" class="scroll-mt-20 border-b border-[var(--border)]">
-    <div class="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16">
-      <div class="max-w-3xl">
+      <div class="max-w-2xl">
         <p class="font-mono text-xs font-semibold uppercase tracking-wider text-[var(--accent)]">
-          Backend Architecture (BE)
+          Built for Busy Workshops
         </p>
         <h2 class="mt-2 text-2xl font-bold text-[var(--text)] sm:text-3xl">
-          {GARAGE_POS_DETAILS.backend.name}
+          Everything Your Service Center Needs
         </h2>
-        <p class="mt-3 text-sm leading-relaxed text-[var(--text-muted)]">
-          {GARAGE_POS_DETAILS.backend.summary}
-        </p>
       </div>
 
-      <!-- Security & Contract Cards -->
-      <div class="mt-8 grid gap-4 sm:grid-cols-2">
+      <div class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {
-          GARAGE_POS_DETAILS.backend.security.map((item) => (
-            <div class="surface-card flex items-start gap-3 rounded-xl p-4 text-sm text-[var(--text-muted)]">
-              <span class="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-emerald-500" />
-              <span>{item}</span>
+          app.features.map((feat) => (
+            <div class="surface-card rounded-2xl p-6">
+              <h3 class="text-lg font-bold text-[var(--text)]">{feat.title}</h3>
+              <p class="mt-2 text-sm leading-relaxed text-[var(--text-muted)]">{feat.description}</p>
             </div>
           ))
         }
       </div>
-
-      <!-- API Modules Table -->
-      <h3 class="mt-10 text-lg font-bold text-[var(--text)]">REST API Domain Modules (<code class="font-mono text-sm text-[var(--accent)]">/api/v1</code>)</h3>
-      <div class="mt-4 overflow-x-auto rounded-2xl border border-[var(--border)]">
-        <table class="w-full border-collapse text-left text-sm">
-          <thead class="bg-[var(--surface-elevated)] text-xs uppercase tracking-wider text-[var(--text-muted)]">
-            <tr>
-              <th class="px-4 py-3 font-semibold">Module</th>
-              <th class="px-4 py-3 font-semibold">Endpoints</th>
-              <th class="px-4 py-3 font-semibold">Responsibility</th>
-            </tr>
-          </thead>
-          <tbody class="divide-y divide-[var(--border)] bg-[var(--surface)]">
-            {
-              GARAGE_POS_DETAILS.backend.modules.map((mod) => (
-                <tr>
-                  <td class="whitespace-nowrap px-4 py-3 font-semibold text-[var(--text)]">{mod.module}</td>
-                  <td class="px-4 py-3 font-mono text-xs text-[var(--accent)]">{mod.endpoints}</td>
-                  <td class="px-4 py-3 text-xs leading-relaxed text-[var(--text-muted)]">{mod.purpose}</td>
-                </tr>
-              ))
-            }
-          </tbody>
-        </table>
-      </div>
     </div>
   </section>
 
-  <!-- Mobile Companion -->
-  <section id="mobile" class="scroll-mt-20 border-b border-[var(--border)] bg-[var(--surface)]/40">
-    <div class="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16">
-      <div class="grid gap-8 lg:grid-cols-12 lg:items-center">
-        <div class="lg:col-span-6 space-y-4">
-          <p class="font-mono text-xs font-semibold uppercase tracking-wider text-[var(--accent)]">
-            Native Android Companion
-          </p>
-          <h2 class="text-2xl font-bold text-[var(--text)] sm:text-3xl">
-            {GARAGE_POS_DETAILS.mobile.name}
-          </h2>
-          <p class="text-sm leading-relaxed text-[var(--text-muted)]">
-            {GARAGE_POS_DETAILS.mobile.summary}
-          </p>
-          <ul class="space-y-2.5 text-sm text-[var(--text-muted)]">
-            {
-              GARAGE_POS_DETAILS.mobile.screens.map((s) => (
-                <li class="flex items-start gap-2.5">
-                  <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent)]" />
-                  <span>{s}</span>
-                </li>
-              ))
-            }
-          </ul>
-        </div>
-
-        <div class="lg:col-span-6">
-          <div class="surface-card rounded-2xl p-6">
-            <h3 class="text-sm font-bold text-[var(--text)]">Mobile Stack &amp; Design System</h3>
-            <div class="mt-4 grid gap-2.5 sm:grid-cols-2">
-              {
-                GARAGE_POS_DETAILS.mobile.stack.map((tech) => (
-                  <div class="surface-elevated rounded-lg px-3.5 py-2.5 font-mono text-xs text-[var(--text)]">
-                    {tech}
-                  </div>
-                ))
-              }
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- CTA Banner -->
+  <!-- Privacy & Contact CTA -->
   <section class="mx-auto max-w-6xl px-4 py-14 sm:px-6">
     <div class="surface-card flex flex-col justify-between gap-6 rounded-2xl p-6 sm:flex-row sm:items-center sm:p-8">
       <div>
         <h2 class="text-xl font-bold text-[var(--text)] sm:text-2xl">
-          Want a custom Garage POS deployment or POS engineering?
+          Interested in Garage POS for your workshop?
         </h2>
-        <p class="mt-1.5 text-sm text-[var(--text-muted)]">
-          Available via Upwork or direct email for custom workshop integrations, hosting, and feature extensions.
+        <p class="mt-1.5 max-w-xl text-sm text-[var(--text-muted)]">
+          {app.privacySummary}
         </p>
       </div>
       <div class="flex flex-wrap gap-3 shrink-0">
-        <a
-          href={CONTACT.upworkUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="rounded-xl bg-[var(--accent)] px-4 py-2.5 text-sm font-semibold text-[var(--accent-fg)] transition-opacity hover:opacity-90"
-        >
-          Hire on Upwork ↗
-        </a>
+        {
+          app.liveUrl && (
+            <a
+              href={app.liveUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="rounded-xl bg-[var(--accent)] px-4 py-2.5 text-sm font-semibold text-[var(--accent-fg)] transition-opacity hover:opacity-90"
+            >
+              Try Live Demo ↗
+            </a>
+          )
+        }
+        {
+          app.privacyUrl && (
+            <a
+              href={app.privacyUrl}
+              class="rounded-xl border border-[var(--border-strong)] bg-[var(--surface-elevated)] px-4 py-2.5 text-sm font-semibold text-[var(--text)]"
+            >
+              Privacy Policy
+            </a>
+          )
+        }
         <a
           href={`mailto:${CONTACT.email}?subject=Garage%20POS%20Inquiry`}
-          class="rounded-xl border border-[var(--border-strong)] bg-[var(--surface-elevated)] px-4 py-2.5 text-sm font-semibold text-[var(--text)]"
+          class="rounded-xl border border-[var(--border-strong)] bg-[var(--surface)] px-4 py-2.5 text-sm font-semibold text-[var(--text)]"
         >
-          Email {CONTACT.email}
+          Contact Us
         </a>
       </div>
     </div>

@@ -5,9 +5,9 @@
 
 export const SITE = {
   brandName: 'R²Ops',
-  tagline: 'Software Studio · Android, Web & Backend Systems',
+  tagline: 'Software Studio · Mobile Apps, Business Tools & Web Platforms',
   description:
-    'R²Ops is an independent software engineering studio building native Android apps, scalable backend APIs, and modern web applications.',
+    'R²Ops designs and builds reliable Android apps, business tools, and custom web platforms—crafted to be fast, private, and simple to use.',
   domain: 'https://r2ops.com',
   // LOGO SWAP: Replace `public/logo.svg` directly, OR point `logoPath` to `/logo.png` / `/logo.webp`.
   logoPath: '/logo.svg',
@@ -31,41 +31,50 @@ export const CONTACT = {
 } as const;
 
 export const UPWORK_PROFILE = {
-  headline: 'Senior Android (Kotlin / Jetpack Compose) & Full-Stack Web Engineer',
+  headline: 'Mobile Apps, Business Tools & Custom Web Platforms',
   availability: 'Open for Contract & Milestone Projects',
   summary:
-    'I design and ship production Android applications, full-stack business operations platforms (POS, billing, inventory), and modern web applications from architecture to release.',
-  skills: [
-    'Kotlin & Jetpack Compose',
-    'Clean Architecture & MVI',
-    'Room + SQLCipher (AES-256)',
-    'React 18 & TypeScript',
-    'Astro & Tailwind CSS',
-    'REST APIs, JWT & RBAC',
-    'POS, Billing & Inventory Systems',
-    'Docker & GitHub Actions CI/CD',
-  ],
+    'Need a reliable Android app, a custom system to run your business, or a modern website? I handle design, development, and launch end to end.',
   offerings: [
     {
-      title: 'Android App Engineering',
+      title: 'Android Mobile Apps',
       description:
-        'Native Kotlin & Jetpack Compose apps with Clean Architecture, MVI, Room/SQLCipher encryption, biometric locks, and Play Store release pipelines.',
-      deliverables: 'MVI Architecture · Material 3 UI · Release CI/CD',
+        'Fast, intuitive Android apps built for daily use—with offline storage, security locks, and smooth Play Store launches.',
+      deliverables: 'Custom Design · Private Storage · Play Store Ready',
     },
     {
-      title: 'Full-Stack POS & Operations Systems',
+      title: 'Business & Workshop Software',
       description:
-        'End-to-end business workflows like Garage POS — job boards, inventory control, invoicing, cash drawers, role permissions, and mobile companions.',
-      deliverables: 'Web Frontend · REST Backend · Android Client',
+        'Practical tools like Garage POS for managing job tracking, parts stock, billing, cash drawers, and customer updates.',
+      deliverables: 'Web Counter · Mobile Companion · Team Roles',
     },
     {
-      title: 'Modern Web Apps & API Integration',
+      title: 'Custom Web Platforms',
       description:
-        'Responsive React, TypeScript, and Astro web applications integrated with REST APIs, role-based authentication, and automated Docker delivery.',
-      deliverables: 'React & TypeScript · REST APIs · Docker CI/CD',
+        'Clean, responsive websites and marketplaces tailored for your brand, clear navigation, and smooth mobile viewing.',
+      deliverables: 'Fast Loading · Mobile Friendly · Easy Updates',
     },
   ],
 } as const;
+
+export const TECH_STACK = [
+  {
+    category: 'Android',
+    items: ['Kotlin', 'Jetpack Compose', 'Material 3', 'Room & SQLCipher', 'WorkManager'],
+  },
+  {
+    category: 'Web',
+    items: ['React', 'TypeScript', 'Astro', 'Tailwind CSS', 'Vite'],
+  },
+  {
+    category: 'Backend',
+    items: ['REST APIs', 'JWT & RBAC', 'SQL Databases', 'Microservices'],
+  },
+  {
+    category: 'Cloud & Delivery',
+    items: ['Docker', 'GitHub Actions', 'Nginx', 'Google Play'],
+  },
+] as const;
 
 export const NAV_LINKS = [
   { label: 'Upwork', href: '/#upwork' },
