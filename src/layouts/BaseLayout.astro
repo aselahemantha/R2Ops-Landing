@@ -32,7 +32,7 @@ const canonicalUrl = new URL(canonicalPath, SITE.domain).toString();
     {noIndex && <meta name="robots" content="noindex, nofollow" />}
 
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="theme-color" content="#070b14" />
+    <meta name="theme-color" content="#111214" />
 
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
@@ -46,11 +46,11 @@ const canonicalUrl = new URL(canonicalPath, SITE.domain).toString();
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
 
-    <!-- Fonts -->
+    <!-- Fonts (Boxy Workshop Ledger) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
 
@@ -58,8 +58,8 @@ const canonicalUrl = new URL(canonicalPath, SITE.domain).toString();
     <script is:inline>
       (() => {
         try {
-          const saved = localStorage.getItem('theme');
-          if (saved === 'light') {
+          const savedTheme = localStorage.getItem('theme');
+          if (savedTheme === 'light') {
             document.documentElement.classList.remove('dark');
           } else {
             document.documentElement.classList.add('dark');
@@ -71,7 +71,7 @@ const canonicalUrl = new URL(canonicalPath, SITE.domain).toString();
   <body class="min-h-screen flex flex-col bg-[var(--bg)] text-[var(--text)] antialiased">
     <a
       href="#main-content"
-      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-[var(--accent)] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-slate-950"
+      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-[var(--accent)] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-[var(--accent-fg)]"
     >
       Skip to content
     </a>

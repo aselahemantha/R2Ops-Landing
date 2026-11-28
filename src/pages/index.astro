@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
+import R2Sculpture from '@/components/R2Sculpture.astro';
 import { APPS } from '@/data/apps';
 import { CONTACT, SITE, UPWORK_PROFILE } from '@/data/site';
 ---
@@ -9,20 +10,20 @@ import { CONTACT, SITE, UPWORK_PROFILE } from '@/data/site';
   description={SITE.description}
   canonicalPath="/"
 >
-  <!-- Hero Section -->
+  <!-- Hero Section with Kinetic R² Sculpture -->
   <section class="relative overflow-hidden border-b border-[var(--border)] bg-engineering-grid">
     <div
       class="pointer-events-none absolute inset-x-0 top-0 h-72 bg-gradient-to-b from-[var(--accent-soft)] to-transparent opacity-60"
       aria-hidden="true"
     ></div>
 
-    <div class="relative mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24">
-      <div class="max-w-3xl">
+    <div class="relative mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16">
+      <R2Sculpture>
         <div
           class="inline-flex items-center gap-2 rounded-full border border-[var(--border-strong)] bg-[var(--surface)]/90 px-3.5 py-1 text-xs font-medium text-[var(--text-muted)] shadow-xs"
         >
           <span class="h-2 w-2 rounded-full bg-emerald-500"></span>
-          <span>R2Ops Studio · {SITE.founder}</span>
+          <span>R<sup class="font-mono text-[var(--accent)]">2</sup>Ops Studio · {SITE.founder}</span>
           <span class="text-[var(--border-strong)]">|</span>
           <span class="font-mono text-[var(--accent)]">Android · Web · POS</span>
         </div>
@@ -32,14 +33,15 @@ import { CONTACT, SITE, UPWORK_PROFILE } from '@/data/site';
         </h1>
 
         <p class="mt-5 max-w-2xl text-base leading-relaxed text-[var(--text-muted)] sm:text-lg">
-          {SITE.brandName} is the engineering studio of {SITE.founder}—shipping offline-first Android applications,
-          full-stack business operations platforms, and web marketplaces served as zero-JS static HTML for ultra-low VPS overhead.
+          R<sup class="font-mono text-[var(--accent)]">2</sup>Ops is the engineering studio of {SITE.founder}—shipping
+          offline-first Android applications, full-stack business operations platforms, and web marketplaces served as
+          zero-JS static HTML for ultra-low VPS overhead.
         </p>
 
         <div class="mt-8 flex flex-wrap items-center gap-3">
           <a
             href="#apps"
-            class="inline-flex items-center gap-2 rounded-xl bg-[var(--accent)] px-5 py-3 text-sm font-semibold text-slate-950 shadow-sm transition-opacity hover:opacity-90"
+            class="inline-flex items-center gap-2 rounded-xl bg-[var(--accent)] px-5 py-3 text-sm font-semibold text-[var(--accent-fg)] shadow-sm transition-opacity hover:opacity-90"
           >
             <span>Explore Projects</span>
             <svg
@@ -74,10 +76,10 @@ import { CONTACT, SITE, UPWORK_PROFILE } from '@/data/site';
             <span>Hire on Upwork ↗</span>
           </a>
         </div>
-      </div>
+      </R2Sculpture>
 
       <!-- Engineering Proof Strip -->
-      <div class="mt-14 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+      <div class="mt-12 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         <div class="surface-card rounded-xl p-4">
           <p class="text-xs font-mono uppercase tracking-wider text-[var(--accent)]">Mobile Craft</p>
           <p class="mt-1 text-sm font-semibold text-[var(--text)]">Kotlin &amp; Jetpack Compose</p>
@@ -91,7 +93,7 @@ import { CONTACT, SITE, UPWORK_PROFILE } from '@/data/site';
         <div class="surface-card rounded-xl p-4">
           <p class="text-xs font-mono uppercase tracking-wider text-[var(--accent)]">App Showcases</p>
           <p class="mt-1 text-sm font-semibold text-[var(--text)]">Dedicated Product Pages</p>
-          <p class="mt-1 text-xs text-[var(--text-muted)]">Screenshots, architecture &amp; Play Store policies</p>
+          <p class="mt-1 text-xs text-[var(--text-muted)]">4-screen carousels, architecture &amp; Play Store policies</p>
         </div>
         <div class="surface-card rounded-xl p-4">
           <p class="text-xs font-mono uppercase tracking-wider text-[var(--accent)]">VPS Footprint</p>
@@ -110,7 +112,9 @@ import { CONTACT, SITE, UPWORK_PROFILE } from '@/data/site';
           <p class="text-xs font-mono font-semibold uppercase tracking-widest text-[var(--accent)]">
             Portfolio &amp; Products
           </p>
-          <h2 class="mt-2 text-3xl font-bold text-[var(--text)] sm:text-4xl">Projects Built by R2Ops</h2>
+          <h2 class="mt-2 text-3xl font-bold text-[var(--text)] sm:text-4xl">
+            Projects Built by R<sup class="font-mono text-[var(--accent)]">2</sup>Ops
+          </h2>
           <p class="mt-2 max-w-2xl text-sm text-[var(--text-muted)] sm:text-base">
             Select any project to inspect its 4-screen visual preview, technical architecture, and dedicated privacy policy.
           </p>
@@ -173,7 +177,7 @@ import { CONTACT, SITE, UPWORK_PROFILE } from '@/data/site';
               <div class="mt-6 flex flex-wrap items-center gap-3 border-t border-[var(--border)] pt-4">
                 <a
                   href={app.detailUrl}
-                  class="inline-flex items-center gap-1.5 rounded-lg bg-[var(--accent)] px-3.5 py-2 text-xs font-semibold text-slate-950 transition-opacity hover:opacity-90"
+                  class="inline-flex items-center gap-1.5 rounded-lg bg-[var(--accent)] px-3.5 py-2 text-xs font-semibold text-[var(--accent-fg)] transition-opacity hover:opacity-90"
                 >
                   View Details &amp; Screenshots &rarr;
                 </a>
@@ -238,7 +242,7 @@ import { CONTACT, SITE, UPWORK_PROFILE } from '@/data/site';
                 href={CONTACT.upworkUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                class="inline-flex items-center gap-2 rounded-xl bg-[var(--accent)] px-5 py-3 text-sm font-semibold text-slate-950 shadow-sm transition-opacity hover:opacity-90"
+                class="inline-flex items-center gap-2 rounded-xl bg-[var(--accent)] px-5 py-3 text-sm font-semibold text-[var(--accent-fg)] shadow-sm transition-opacity hover:opacity-90"
               >
                 <span>View Upwork Profile ↗</span>
               </a>
@@ -275,7 +279,9 @@ import { CONTACT, SITE, UPWORK_PROFILE } from '@/data/site';
           <p class="text-xs font-mono font-semibold uppercase tracking-widest text-[var(--accent)]">
             Get in Touch
           </p>
-          <h2 class="text-3xl font-bold text-[var(--text)] sm:text-4xl">Contact {SITE.brandName}</h2>
+          <h2 class="text-3xl font-bold text-[var(--text)] sm:text-4xl">
+            Contact R<sup class="font-mono text-[var(--accent)]">2</sup>Ops
+          </h2>
           <p class="text-sm leading-relaxed text-[var(--text-muted)] sm:text-base">
             Have an Android app idea, need a custom POS or workshop system, or want to discuss a contract on Upwork?
             Reach out directly—no contact forms collecting unnecessary tracking data.
@@ -395,7 +401,7 @@ import { CONTACT, SITE, UPWORK_PROFILE } from '@/data/site';
               <span class="text-xs text-[var(--text-muted)]">Timezone: {SITE.timezone}</span>
               <button
                 type="submit"
-                class="inline-flex items-center gap-2 rounded-xl bg-[var(--accent)] px-5 py-2.5 text-sm font-semibold text-slate-950 transition-opacity hover:opacity-90"
+                class="inline-flex items-center gap-2 rounded-xl bg-[var(--accent)] px-5 py-2.5 text-sm font-semibold text-[var(--accent-fg)] transition-opacity hover:opacity-90"
               >
                 <span>Compose Email &rarr;</span>
               </button>
@@ -434,7 +440,7 @@ import { CONTACT, SITE, UPWORK_PROFILE } from '@/data/site';
           const name = document.getElementById('contact-name')?.value?.trim() || '';
           const topic = document.getElementById('contact-topic')?.value || 'R2Ops Inquiry';
           const msg = document.getElementById('contact-message')?.value?.trim() || '';
-          const subject = encodeURIComponent(`[R2Ops] ${topic} — ${name}`);
+          const subject = encodeURIComponent(`[R²Ops] ${topic} — ${name}`);
           const body = encodeURIComponent(`Hi Asela,\n\nName: ${name}\nTopic: ${topic}\n\n${msg}\n`);
           window.location.href = `mailto:${recipient}?subject=${subject}&body=${body}`;
         });

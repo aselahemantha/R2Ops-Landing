@@ -1,0 +1,24 @@
+---
+const layers = Array.from({ length: 16 }, (_, i) => i);
+---
+
+<div class="grid items-center gap-8 lg:grid-cols-12">
+  <div class="lg:col-span-7">
+    <slot />
+  </div>
+
+  <div class="r2-artwork lg:col-span-5">
+    <div
+      class="r2-sculpture"
+      role="img"
+      aria-label="A slowly turning, 16-layer kinetic sculpture styled in the R²Ops Workshop Ledger palette"
+    >
+      <div class="r2-rotor" aria-hidden="true">
+        {layers.map((i) => <div class="r2-petal" style={`--i:${i}`}></div>)}
+      </div>
+    </div>
+    <span class="mt-2 self-end text-xs font-medium text-[var(--text-muted)]">
+      Always becoming · R<sup class="font-mono text-[var(--accent)]">2</sup> Form
+    </span>
+  </div>
+</div>

@@ -4,16 +4,16 @@
  */
 
 export const SITE = {
-  brandName: 'R2Ops',
+  brandName: 'R²Ops',
   tagline: 'Software Studio · Mobile, Web & Workshop POS Systems',
   description:
-    'R2Ops is the software engineering studio of Asela Hemantha — building privacy-first Android apps, full-stack Garage POS platforms, and lightweight web systems.',
+    'R²Ops is the software engineering studio of Asela Hemantha — building privacy-first Android apps, full-stack Garage POS platforms, and lightweight web systems.',
   domain: 'https://r2ops.com',
   // LOGO SWAP: Replace `public/logo.svg` directly, OR point `logoPath` to `/logo.png` / `/logo.webp`.
   logoPath: '/logo.svg',
-  logoAlt: 'R2Ops Studio Logo',
+  logoAlt: 'R²Ops Studio Logo',
   founder: 'Asela Hemantha',
-  legalEntity: 'R2Ops (NebulaTech Apps)',
+  legalEntity: 'R²Ops (NebulaTech Apps)',
   location: 'Sri Lanka · Remote Worldwide',
   timezone: 'UTC+5:30 (IST)',
   copyrightYear: 2026,

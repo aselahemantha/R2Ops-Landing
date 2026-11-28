@@ -3,46 +3,25 @@ import { SITE } from '@/data/site';
 
 interface Props {
   size?: 'sm' | 'md' | 'lg';
-  showTagline?: boolean;
 }
 
-const { size = 'md', showTagline = false } = Astro.props;
+const { size = 'md' } = Astro.props;
 
 const imgClasses = {
-  sm: 'h-8 w-8',
-  md: 'h-9 w-9',
-  lg: 'h-11 w-11',
-}[size];
-
-const textClasses = {
-  sm: 'text-base',
-  md: 'text-lg',
-  lg: 'text-xl',
+  sm: 'h-8 w-auto',
+  md: 'h-9 w-auto',
+  lg: 'h-11 w-auto',
 }[size];
 ---
 
 <a
   href="/"
-  class="group inline-flex items-center gap-2.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] rounded-lg"
+  class="group inline-flex items-center focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] rounded-lg"
   aria-label={`${SITE.brandName} Home`}
 >
   <img
     src={SITE.logoPath}
     alt={SITE.logoAlt}
-    width="36"
-    height="36"
     class={`${imgClasses} rounded-lg object-contain transition-transform duration-200 group-hover:scale-105`}
   />
-  <span class="flex flex-col leading-none">
-    <span class={`font-display font-bold tracking-tight text-[var(--text)] ${textClasses}`}>
-      {SITE.brandName}
-    </span>
-    {
-      showTagline && (
-        <span class="mt-0.5 text-[11px] font-medium text-[var(--text-muted)]">
-          Software &amp; Systems Studio
-        </span>
-      )
-    }
-  </span>
 </a>
