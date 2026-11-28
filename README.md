@@ -51,9 +51,31 @@ npm run check    # Run Astro + TypeScript checks
 npm run build    # Output static HTML to ./dist
 ```
 
-## Deploying to a Small Linux VPS (Nginx)
+## Deploying to VPS (Dokploy + GHCR — Recommended)
 
-1. Build locally or in CI:
+This project is built with **Astro 5** (`output: 'static'` → `./dist`) and ships with a multi-stage `Dockerfile` (`nginx:alpine` + `docker/nginx.conf`) and `.github/workflows/deploy.yml`.
+
+### 1. Configure Dokploy (`https://panel.r2ops.com`)
+1. Create a new **Application** inside your project.
+2. Under **General**, set **Source Type** to **Docker**:
+   - **Docker Image:** `ghcr.io/aselahemantha/r2ops-landing:latest`
+   - **Registry URL:** `ghcr.io`
+   - **Username / Password:** Leave blank if the GHCR package is public, or use your GitHub username + a Classic PAT (`read:packages`) if private.
+3. Click **Save**.
+4. Under **Domains**, add `r2ops.com`, set **Container Port** to `80`, enable **HTTPS (Let's Encrypt)**, and save.
+5. Copy the **Application ID** from the Dokploy URL (`/application/<APP_ID>`).
+6. Go to **Settings → Profile → API/CLI** and generate a **Dokploy API Key**.
+
+### 2. Add GitHub Repository Secrets
+In `https://github.com/aselahemantha/R2Ops-Landing` → **Settings → Secrets and variables → Actions**, add:
+- `DOKPLOY_API_KEY`
+- `DOKPLOY_APP_ID`
+
+Every push to `main` builds the Astro static bundle on GitHub Actions, pushes `ghcr.io/aselahemantha/r2ops-landing:latest`, and triggers Dokploy to pull and swap the ~15 MB RAM container.
+
+## Manual Alternative (Direct Nginx on VPS)
+
+1. Build locally:
    ```bash
    npm run build
    ```
