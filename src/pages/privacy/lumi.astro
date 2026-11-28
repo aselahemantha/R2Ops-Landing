@@ -1,0 +1,166 @@
+---
+import PrivacyLayout from '@/layouts/PrivacyLayout.astro';
+import { CONTACT, SITE } from '@/data/site';
+
+const toc = [
+  { id: 'overview', label: '1. Overview & Privacy Philosophy' },
+  { id: 'data-stored', label: '2. Data Stored Locally on Your Device' },
+  { id: 'diagnostics', label: '3. App Stability & Diagnostics' },
+  { id: 'permissions', label: '4. Android Permissions Used' },
+  { id: 'feedback', label: '5. Voluntary Feedback & Support' },
+  { id: 'security', label: '6. Security & Biometric Lock' },
+  { id: 'retention-deletion', label: '7. Data Export & Deletion' },
+  { id: 'children', label: '8. Children’s Privacy' },
+  { id: 'contact', label: '9. Contact & Policy Updates' },
+];
+
+const glance = [
+  { label: 'Storage Model', value: 'Local-First Room SQLite' },
+  { label: 'Health Data Upload', value: 'Never Uploaded or Sold' },
+  { label: 'Biometric Protection', value: 'Hardware-Backed Prompt' },
+  { label: 'Diagnostics', value: 'Crashlytics & UI Events Only' },
+];
+---
+
+<PrivacyLayout
+  appName="Lumi"
+  pageTitle={`Lumi Privacy Policy | ${SITE.brandName}`}
+  description="Privacy Policy for Lumi (com.nebulatech.lumi) — Intelligent, Privacy-First Cycle & Fertility Tracker."
+  packageOrScope="com.nebulatech.lumi"
+  platformBadge="Android App"
+  effectiveDate="November 28, 2026"
+  lastUpdated="November 28, 2026"
+  glance={glance}
+  toc={toc}
+  canonicalPath="/privacy/lumi"
+>
+  <section id="overview">
+    <h2>1. Overview &amp; Privacy Philosophy</h2>
+    <p>
+      <strong>Lumi</strong> (<code>com.nebulatech.lumi</code>), developed by {SITE.legalEntity}, is built around a core
+      principle: <strong>reproductive and cycle health data belongs exclusively to you</strong>.
+    </p>
+    <p>
+      Lumi operates on a local-first architecture. Your personal cycle dates, flow logs, symptoms, moods, Basal Body
+      Temperature (BBT) readings, and LH ovulation test results remain stored on your Android device and are never sold,
+      rented, or shared with advertisers or data brokers.
+    </p>
+  </section>
+
+  <section id="data-stored">
+    <h2>2. Data Stored Locally on Your Device</h2>
+    <p>When you use Lumi, the following information is stored strictly in your device’s sandboxed Room SQLite database:</p>
+    <ul>
+      <li>
+        <strong>Profile &amp; Cycle Baselines:</strong> Optional display name, age, weight, self-reported conditions
+        (such as PCOS, Endometriosis, or Thyroid context), typical cycle length, and period duration.
+      </li>
+      <li>
+        <strong>Daily Health Logs:</strong> Period start/end dates, flow intensity (Light, Medium, Heavy, Spotting),
+        moods, physical symptoms, and custom symptom entries.
+      </li>
+      <li>
+        <strong>Fertility Biomarkers:</strong> Basal Body Temperature (BBT) measurements (including optional sleep
+        disturbance or fever flags) and LH ovulation strip readings.
+      </li>
+      <li>
+        <strong>Reminder Preferences:</strong> Notification schedules and alert toggles configured inside the app.
+      </li>
+    </ul>
+  </section>
+
+  <section id="diagnostics">
+    <h2>3. App Stability &amp; Diagnostics</h2>
+    <p>
+      To diagnose crashes and improve usability without ever exposing your sensitive health records, Lumi integrates{' '}
+      <strong>Firebase Crashlytics</strong> and <strong>Firebase Analytics</strong> strictly for technical telemetry:
+    </p>
+    <ul>
+      <li>
+        <strong>Zero Health Data in Telemetry:</strong> Cycle dates, symptoms, BBT values, LH test readings, names, and
+        personal health notes are <strong>never</strong> attached to analytics events or crash logs.
+      </li>
+      <li>
+        <strong>Technical Events Only:</strong> Telemetry is limited to crash stack traces, device/OS version, screen
+        navigation names, and generic UI button interaction counts.
+      </li>
+      <li>
+        <strong>No Advertising SDKs:</strong> Lumi contains zero third-party ad networks and does not use your activity
+        for targeted advertising.
+      </li>
+    </ul>
+  </section>
+
+  <section id="permissions">
+    <h2>4. Android Permissions Used</h2>
+    <ul>
+      <li>
+        <code>POST_NOTIFICATIONS</code>: Displays period, fertile window, and logging reminders you enable.
+      </li>
+      <li>
+        <code>SCHEDULE_EXACT_ALARM</code> / <code>USE_EXACT_ALARM</code>: Ensures local health reminders fire reliably
+        at your chosen time.
+      </li>
+      <li>
+        <code>RECEIVE_BOOT_COMPLETED</code>: Re-schedules your active local reminders after your phone restarts.
+      </li>
+      <li>
+        <strong>Biometric Hardware (Optional):</strong> Used locally via AndroidX BiometricPrompt to lock access to the
+        app; biometric credentials never leave Android’s secure hardware enclave.
+      </li>
+    </ul>
+  </section>
+
+  <section id="feedback">
+    <h2>5. Voluntary Feedback &amp; Support</h2>
+    <p>
+      If you choose to submit feedback from inside the app (via our feedback webhook) or email us directly at{' '}
+      <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>, we receive only the message content and contact address you
+      explicitly choose to send so we can reply and resolve your issue.
+    </p>
+  </section>
+
+  <section id="security">
+    <h2>6. Security &amp; Biometric Lock</h2>
+    <p>
+      Lumi stores data inside Android’s application sandbox and supports an optional Fingerprint / Face ID Biometric
+      Authentication gate on app resume to prevent unauthorized physical access on a shared device.
+    </p>
+  </section>
+
+  <section id="retention-deletion">
+    <h2>7. Data Export &amp; Deletion</h2>
+    <p>Because your cycle records live on your device, you remain in complete control:</p>
+    <ul>
+      <li>You can edit or delete individual daily logs and cycle entries inside Lumi at any time.</li>
+      <li>
+        Uninstalling Lumi or clearing the app’s storage in Android Settings permanently erases your local database from
+        the device.
+      </li>
+      <li>
+        To request deletion of any support email or voluntary feedback message you previously sent, email{' '}
+        <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>.
+      </li>
+    </ul>
+  </section>
+
+  <section id="children">
+    <h2>8. Children’s Privacy</h2>
+    <p>
+      Lumi is not directed toward children under 13 (or the applicable age of digital consent in your jurisdiction), and
+      we do not knowingly collect personal information from children.
+    </p>
+  </section>
+
+  <section id="contact">
+    <h2>9. Contact &amp; Policy Updates</h2>
+    <p>
+      We may update this Privacy Policy as Lumi evolves (for example, if encrypted cloud backup features are introduced in
+      the future). Updates will be posted on this page with a revised Effective Date.
+    </p>
+    <p>
+      Developer Contact: <strong>{SITE.founder}</strong> ({SITE.legalEntity}) —{' '}
+      <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>.
+    </p>
+  </section>
+</PrivacyLayout>

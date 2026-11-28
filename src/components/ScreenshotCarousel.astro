@@ -1,0 +1,271 @@
+---
+import type { ScreenshotItem } from '@/data/apps';
+
+interface Props {
+  id: string;
+  appName: string;
+  screenshots: ScreenshotItem[];
+  orientation?: 'landscape' | 'portrait';
+  folderPath: string;
+}
+
+const {
+  id,
+  appName,
+  screenshots,
+  orientation = 'landscape',
+  folderPath,
+} = Astro.props;
+
+const isPortrait = orientation === 'portrait';
+---
+
+<section
+  id={id}
+  data-carousel-root={id}
+  tabindex="0"
+  aria-label={`${appName} screenshots carousel`}
+  class="border-b border-[var(--border)] bg-[var(--surface)]/35 focus:outline-none"
+>
+  <div class="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16">
+    <!-- Carousel Header & Controls -->
+    <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+      <div>
+        <p class="font-mono text-xs font-semibold uppercase tracking-widest text-[var(--accent)]">
+          Visual Preview · 4 Screens
+        </p>
+        <h2 class="mt-1.5 text-2xl font-bold text-[var(--text)] sm:text-3xl">
+          {appName} Screenshots
+        </h2>
+        <p class="mt-1 text-xs text-[var(--text-muted)]">
+          Placeholder previews active — drop your real screenshots into{' '}
+          <code class="rounded bg-[var(--surface-elevated)] px-1.5 py-0.5 font-mono text-[var(--text)]">
+            {folderPath}
+          </code>
+        </p>
+      </div>
+
+      <div class="flex items-center gap-2.5 self-start sm:self-auto">
+        <span
+          data-carousel-counter
+          class="rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3 py-1.5 font-mono text-xs font-semibold text-[var(--text)]"
+        >
+          1 / {screenshots.length}
+        </span>
+
+        <button
+          type="button"
+          data-carousel-prev
+          aria-label="Previous screenshot"
+          class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[var(--border-strong)] bg-[var(--surface)] text-[var(--text)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
+        >
+          <svg
+            class="h-4 w-4"
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="m15 18-6-6 6-6"></path>
+          </svg>
+        </button>
+
+        <button
+          type="button"
+          data-carousel-next
+          aria-label="Next screenshot"
+          class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[var(--border-strong)] bg-[var(--surface)] text-[var(--text)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
+        >
+          <svg
+            class="h-4 w-4"
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="m9 18 6-6-6-6"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Scroll-Snap Stage -->
+    <div
+      data-carousel-track
+      class="mt-7 flex snap-x snap-mandatory overflow-x-auto scroll-smooth rounded-2xl border border-[var(--border)] bg-[var(--surface)] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+    >
+      {
+        screenshots.map((shot, idx) => (
+          <div
+            data-carousel-slide={idx}
+            class="w-full shrink-0 snap-center p-4 sm:p-8"
+          >
+            {isPortrait ? (
+              <div class="grid items-center gap-8 lg:grid-cols-12">
+                <div class="lg:col-span-6 flex justify-center">
+                  <div class="relative w-full max-w-[260px] sm:max-w-[290px] rounded-[2rem] border-[6px] border-slate-800 bg-slate-950 p-1.5 shadow-xl">
+                    <div
+                      class="mx-auto mb-1.5 h-1.5 w-14 rounded-full bg-slate-800"
+                      aria-hidden="true"
+                    />
+                    <img
+                      src={shot.src}
+                      alt={shot.alt}
+                      loading={idx === 0 ? 'eager' : 'lazy'}
+                      class="aspect-[1/2] w-full rounded-[1.45rem] object-cover"
+                    />
+                  </div>
+                </div>
+                <div class="lg:col-span-6 space-y-3 text-center lg:text-left">
+                  <span class="inline-flex items-center rounded-full bg-[var(--accent-soft)] px-3 py-1 font-mono text-xs font-semibold text-[var(--accent)]">
+                    Screen 0{idx + 1} of 0{screenshots.length}
+                  </span>
+                  <h3 class="text-xl font-bold text-[var(--text)] sm:text-2xl">{shot.title}</h3>
+                  <p class="text-sm leading-relaxed text-[var(--text-muted)]">{shot.caption}</p>
+                  <p class="font-mono text-xs text-[var(--text-muted)]">{shot.src}</p>
+                </div>
+              </div>
+            ) : (
+              <div class="mx-auto max-w-4xl">
+                <div class="overflow-hidden rounded-xl border border-[var(--border-strong)] bg-slate-950 shadow-lg">
+                  <div class="flex items-center gap-1.5 border-b border-slate-800 bg-slate-900/90 px-3.5 py-2">
+                    <span class="h-2.5 w-2.5 rounded-full bg-rose-500/75" />
+                    <span class="h-2.5 w-2.5 rounded-full bg-amber-400/75" />
+                    <span class="h-2.5 w-2.5 rounded-full bg-emerald-500/75" />
+                    <span class="ml-3 truncate font-mono text-[11px] text-slate-400">
+                      {shot.title} · {shot.src}
+                    </span>
+                  </div>
+                  <img
+                    src={shot.src}
+                    alt={shot.alt}
+                    loading={idx === 0 ? 'eager' : 'lazy'}
+                    class="aspect-[16/10] w-full object-cover"
+                  />
+                </div>
+                <div class="mt-4 flex flex-col justify-between gap-2 sm:flex-row sm:items-center">
+                  <div>
+                    <h3 class="text-base font-bold text-[var(--text)]">{shot.title}</h3>
+                    <p class="text-xs text-[var(--text-muted)] sm:text-sm">{shot.caption}</p>
+                  </div>
+                  <span class="font-mono text-xs text-[var(--accent)] shrink-0">
+                    0{idx + 1} / 0{screenshots.length}
+                  </span>
+                </div>
+              </div>
+            )}
+          </div>
+        ))
+      }
+    </div>
+
+    <!-- 4-Thumbnail Selector Strip -->
+    <div class="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
+      {
+        screenshots.map((shot, idx) => (
+          <button
+            type="button"
+            data-carousel-thumb={idx}
+            aria-label={`View screenshot ${idx + 1}: ${shot.title}`}
+            aria-pressed={idx === 0 ? 'true' : 'false'}
+            class={`group flex items-center gap-3 rounded-xl border p-2.5 text-left transition-colors ${
+              idx === 0
+                ? 'border-[var(--accent)] bg-[var(--accent-soft)]'
+                : 'border-[var(--border)] bg-[var(--surface)] hover:border-[var(--border-strong)]'
+            }`}
+          >
+            <img
+              src={shot.src}
+              alt=""
+              loading="lazy"
+              class={`shrink-0 rounded-md border border-[var(--border)] object-cover bg-slate-950 ${
+                isPortrait ? 'h-12 w-7' : 'h-10 w-16'
+              }`}
+            />
+            <div class="min-w-0">
+              <p class="font-mono text-[10px] font-semibold uppercase text-[var(--accent)]">
+                0{idx + 1}
+              </p>
+              <p class="truncate text-xs font-semibold text-[var(--text)]">{shot.title}</p>
+            </div>
+          </button>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<script is:inline define:vars={{ id, total: screenshots.length }}>
+  (() => {
+    const root = document.querySelector(`[data-carousel-root="${id}"]`);
+    if (!root) return;
+
+    const track = root.querySelector('[data-carousel-track]');
+    const counter = root.querySelector('[data-carousel-counter]');
+    const prevBtn = root.querySelector('[data-carousel-prev]');
+    const nextBtn = root.querySelector('[data-carousel-next]');
+    const thumbs = Array.from(root.querySelectorAll('[data-carousel-thumb]'));
+    if (!track) return;
+
+    let activeIndex = 0;
+
+    const updateUI = (index) => {
+      activeIndex = ((index % total) + total) % total;
+      if (counter) counter.textContent = `${activeIndex + 1} / ${total}`;
+      thumbs.forEach((btn, idx) => {
+        const isActive = idx === activeIndex;
+        btn.setAttribute('aria-pressed', String(isActive));
+        btn.classList.toggle('border-[var(--accent)]', isActive);
+        btn.classList.toggle('bg-[var(--accent-soft)]', isActive);
+        btn.classList.toggle('border-[var(--border)]', !isActive);
+        btn.classList.toggle('bg-[var(--surface)]', !isActive);
+      });
+    };
+
+    const goTo = (index) => {
+      const wrapped = ((index % total) + total) % total;
+      const slideWidth = track.clientWidth;
+      track.scrollTo({ left: slideWidth * wrapped, behavior: 'smooth' });
+      updateUI(wrapped);
+    };
+
+    prevBtn?.addEventListener('click', () => goTo(activeIndex - 1));
+    nextBtn?.addEventListener('click', () => goTo(activeIndex + 1));
+
+    thumbs.forEach((btn, idx) => {
+      btn.addEventListener('click', () => goTo(idx));
+    });
+
+    let scrollTimer;
+    track.addEventListener(
+      'scroll',
+      () => {
+        clearTimeout(scrollTimer);
+        scrollTimer = setTimeout(() => {
+          const width = track.clientWidth || 1;
+          const idx = Math.round(track.scrollLeft / width);
+          if (idx !== activeIndex) updateUI(idx);
+        }, 60);
+      },
+      { passive: true },
+    );
+
+    root.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        goTo(activeIndex - 1);
+      } else if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        goTo(activeIndex + 1);
+      }
+    });
+  })();
+</script>

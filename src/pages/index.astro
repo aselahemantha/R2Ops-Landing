@@ -1,0 +1,569 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { APPS, GARAGE_POS_DETAILS } from '@/data/apps';
+import { CONTACT, SITE, UPWORK_PROFILE } from '@/data/site';
+---
+
+<BaseLayout
+  title={`${SITE.brandName} — Mobile Apps, Garage POS & Full-Stack Engineering`}
+  description={SITE.description}
+  canonicalPath="/"
+>
+  <!-- Hero Section -->
+  <section class="relative overflow-hidden border-b border-[var(--border)] bg-engineering-grid">
+    <div
+      class="pointer-events-none absolute inset-x-0 top-0 h-72 bg-gradient-to-b from-[var(--accent-soft)] to-transparent opacity-60"
+      aria-hidden="true"
+    ></div>
+
+    <div class="relative mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24">
+      <div class="max-w-3xl">
+        <div
+          class="inline-flex items-center gap-2 rounded-full border border-[var(--border-strong)] bg-[var(--surface)]/90 px-3.5 py-1 text-xs font-medium text-[var(--text-muted)] shadow-xs"
+        >
+          <span class="h-2 w-2 rounded-full bg-emerald-500"></span>
+          <span>R2Ops Studio · {SITE.founder}</span>
+          <span class="text-[var(--border-strong)]">|</span>
+          <span class="font-mono text-[var(--accent)]">Android · Web · POS</span>
+        </div>
+
+        <h1 class="mt-6 text-4xl font-bold tracking-tight text-[var(--text)] sm:text-5xl lg:text-6xl">
+          Privacy-first mobile apps &amp; <span class="text-[var(--accent)]">production POS systems</span>, built lean.
+        </h1>
+
+        <p class="mt-5 max-w-2xl text-base leading-relaxed text-[var(--text-muted)] sm:text-lg">
+          {SITE.brandName} is the engineering home for my shipped Android applications, the full-stack{' '}
+          <strong class="text-[var(--text)]">Garage POS</strong> workshop platform (Frontend, Backend &amp; Mobile),
+          and product showcases—served as zero-JS static HTML for ultra-low VPS overhead.
+        </p>
+
+        <div class="mt-8 flex flex-wrap items-center gap-3">
+          <a
+            href="#apps"
+            class="inline-flex items-center gap-2 rounded-xl bg-[var(--accent)] px-5 py-3 text-sm font-semibold text-slate-950 shadow-sm transition-opacity hover:opacity-90"
+          >
+            <span>Explore Apps</span>
+            <svg
+              class="h-4 w-4"
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M12 5v14"></path>
+              <path d="m19 12-7 7-7-7"></path>
+            </svg>
+          </a>
+
+          <a
+            href="/apps/garage-pos"
+            class="inline-flex items-center gap-2 rounded-xl border border-[var(--border-strong)] bg-[var(--surface)] px-5 py-3 text-sm font-semibold text-[var(--text)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
+          >
+            <span>Garage POS FE &amp; BE</span>
+          </a>
+
+          <a
+            href={CONTACT.upworkUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 rounded-xl border border-[var(--border)] bg-[var(--surface-elevated)] px-5 py-3 text-sm font-medium text-[var(--text)] transition-colors hover:border-[var(--border-strong)]"
+          >
+            <span>Hire on Upwork ↗</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Engineering Proof Strip -->
+      <div class="mt-14 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        <div class="surface-card rounded-xl p-4">
+          <p class="text-xs font-mono uppercase tracking-wider text-[var(--accent)]">Mobile Craft</p>
+          <p class="mt-1 text-sm font-semibold text-[var(--text)]">Kotlin &amp; Jetpack Compose</p>
+          <p class="mt-1 text-xs text-[var(--text-muted)]">Clean Architecture, MVI, Room &amp; SQLCipher</p>
+        </div>
+        <div class="surface-card rounded-xl p-4">
+          <p class="text-xs font-mono uppercase tracking-wider text-[var(--accent)]">Business Systems</p>
+          <p class="mt-1 text-sm font-semibold text-[var(--text)]">Garage POS (FE + BE + App)</p>
+          <p class="mt-1 text-xs text-[var(--text-muted)]">React 18, REST /api/v1, RBAC, Billing &amp; Cash</p>
+        </div>
+        <div class="surface-card rounded-xl p-4">
+          <p class="text-xs font-mono uppercase tracking-wider text-[var(--accent)]">App Showcases</p>
+          <p class="mt-1 text-sm font-semibold text-[var(--text)]">Dedicated Product Pages</p>
+          <p class="mt-1 text-xs text-[var(--text-muted)]">Screenshots, architecture &amp; Play Store policies</p>
+        </div>
+        <div class="surface-card rounded-xl p-4">
+          <p class="text-xs font-mono uppercase tracking-wider text-[var(--accent)]">VPS Footprint</p>
+          <p class="mt-1 text-sm font-semibold text-[var(--text)]">~10–20 MB RAM (Nginx)</p>
+          <p class="mt-1 text-xs text-[var(--text-muted)]">Astro + Tailwind static HTML, zero JS bloat</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Apps Showcase -->
+  <section id="apps" class="scroll-mt-20 border-b border-[var(--border)]">
+    <div class="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20">
+      <div>
+        <p class="text-xs font-mono font-semibold uppercase tracking-widest text-[var(--accent)]">
+          Portfolio &amp; Products
+        </p>
+        <h2 class="mt-2 text-3xl font-bold text-[var(--text)] sm:text-4xl">Apps Built by R2Ops</h2>
+        <p class="mt-2 max-w-2xl text-sm text-[var(--text-muted)] sm:text-base">
+          Select any product to inspect its 4-screen visual preview, technical architecture, and dedicated privacy policy.
+        </p>
+      </div>
+
+      <div class="mt-10 grid gap-6 md:grid-cols-2">
+        {
+          APPS.map((app) => (
+            <article
+              class={`surface-card flex flex-col justify-between rounded-2xl p-6 transition-colors hover:border-[var(--border-strong)] ${
+                app.featured ? 'md:col-span-2 lg:col-span-2 border-[var(--accent)]/35' : ''
+              }`}
+            >
+              <div>
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span class="rounded-full bg-[var(--accent-soft)] px-3 py-1 text-xs font-semibold text-[var(--accent)]">
+                      {app.platformLabel}
+                    </span>
+                    <span class="rounded-full border border-[var(--border)] bg-[var(--surface-elevated)] px-2.5 py-0.5 font-mono text-[11px] text-[var(--text-muted)]">
+                      {app.packageOrDomain}
+                    </span>
+                  </div>
+                  <span class="text-xs font-medium text-emerald-500">{app.privacyBadge}</span>
+                </div>
+
+                <h3 class="mt-4 text-2xl font-bold text-[var(--text)]">
+                  <a href={app.detailUrl} class="hover:text-[var(--accent)] transition-colors">
+                    {app.name}
+                  </a>
+                </h3>
+                <p class="mt-1 text-sm font-medium text-[var(--accent)]">{app.tagline}</p>
+                <p class="mt-3 text-sm leading-relaxed text-[var(--text-muted)]">{app.description}</p>
+
+                <ul class="mt-4 space-y-2 text-sm text-[var(--text-muted)]">
+                  {app.highlights.map((point) => (
+                    <li class="flex items-start gap-2.5">
+                      <span
+                        class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent)]"
+                        aria-hidden="true"
+                      />
+                      <span>{point}</span>
+                    </li>
+                  ))}
+                </ul>
+
+                <div class="mt-5 flex flex-wrap gap-1.5">
+                  {app.techStack.map((tech) => (
+                    <span class="rounded-md border border-[var(--border)] bg-[var(--surface-elevated)] px-2.5 py-1 font-mono text-[11px] text-[var(--text-muted)]">
+                      {tech}
+                    </span>
+                  ))}
+                </div>
+              </div>
+
+              <div class="mt-6 flex flex-wrap items-center gap-3 border-t border-[var(--border)] pt-4">
+                <a
+                  href={app.detailUrl}
+                  class="inline-flex items-center gap-1.5 rounded-lg bg-[var(--accent)] px-3.5 py-2 text-xs font-semibold text-slate-950 transition-opacity hover:opacity-90"
+                >
+                  View Details &amp; Screenshots &rarr;
+                </a>
+
+                {app.repoUrls.map((repo) => (
+                  <a
+                    href={repo.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center gap-1 rounded-lg border border-[var(--border)] px-3 py-2 text-xs font-medium text-[var(--text-muted)] transition-colors hover:text-[var(--text)]"
+                  >
+                    {repo.label} ↗
+                  </a>
+                ))}
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Garage POS FE + BE + Mobile Spotlight -->
+  <section id="garage-pos" class="scroll-mt-20 border-b border-[var(--border)] bg-[var(--surface)]/40">
+    <div class="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20">
+      <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+        <div>
+          <p class="text-xs font-mono font-semibold uppercase tracking-widest text-[var(--accent)]">
+            Flagship System Deep Dive
+          </p>
+          <h2 class="mt-2 text-3xl font-bold text-[var(--text)] sm:text-4xl">
+            Garage POS — Frontend, Backend &amp; Mobile
+          </h2>
+          <p class="mt-2 max-w-2xl text-sm text-[var(--text-muted)] sm:text-base">
+            Built for real-world automotive workshops: intake job cards, parts inventory, split invoicing, cash drawer
+            control, customer WhatsApp tracking, and mobile mechanic workflows.
+          </p>
+        </div>
+        <a
+          href="/apps/garage-pos"
+          class="inline-flex shrink-0 items-center gap-2 rounded-xl bg-[var(--accent)] px-4 py-2.5 text-sm font-semibold text-slate-950 transition-opacity hover:opacity-90"
+        >
+          <span>Full Technical Breakdown</span>
+          <span aria-hidden="true">&rarr;</span>
+        </a>
+      </div>
+
+      <div class="mt-10 grid gap-6 lg:grid-cols-3">
+        <!-- Frontend Column -->
+        <div class="surface-card rounded-2xl p-6">
+          <div class="flex items-center justify-between">
+            <span class="font-mono text-xs font-semibold uppercase tracking-wider text-[var(--accent)]">
+              01 · Frontend (FE)
+            </span>
+            <span class="rounded bg-[var(--surface-elevated)] px-2 py-0.5 font-mono text-[11px] text-[var(--text-muted)]">
+              React 18 + Vite
+            </span>
+          </div>
+          <h3 class="mt-3 text-xl font-bold text-[var(--text)]">{GARAGE_POS_DETAILS.frontend.name}</h3>
+          <p class="mt-2 text-sm text-[var(--text-muted)]">{GARAGE_POS_DETAILS.frontend.summary}</p>
+          <ul class="mt-4 space-y-2 text-xs leading-relaxed text-[var(--text-muted)]">
+            {
+              GARAGE_POS_DETAILS.frontend.features.slice(0, 4).map((feat) => (
+                <li class="flex items-start gap-2">
+                  <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent)]" />
+                  <span>{feat}</span>
+                </li>
+              ))
+            }
+          </ul>
+          <div class="mt-5 pt-4 border-t border-[var(--border)]">
+            <a
+              href={GARAGE_POS_DETAILS.frontend.repoUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-xs font-semibold text-[var(--accent)] hover:underline"
+            >
+              View Garage-Pos-FE on GitHub ↗
+            </a>
+          </div>
+        </div>
+
+        <!-- Backend Column -->
+        <div class="surface-card rounded-2xl p-6">
+          <div class="flex items-center justify-between">
+            <span class="font-mono text-xs font-semibold uppercase tracking-wider text-[var(--accent)]">
+              02 · Backend (BE)
+            </span>
+            <span class="rounded bg-[var(--surface-elevated)] px-2 py-0.5 font-mono text-[11px] text-[var(--text-muted)]">
+              REST /api/v1
+            </span>
+          </div>
+          <h3 class="mt-3 text-xl font-bold text-[var(--text)]">{GARAGE_POS_DETAILS.backend.name}</h3>
+          <p class="mt-2 text-sm text-[var(--text-muted)]">{GARAGE_POS_DETAILS.backend.summary}</p>
+          <ul class="mt-4 space-y-2 text-xs leading-relaxed text-[var(--text-muted)]">
+            {
+              GARAGE_POS_DETAILS.backend.security.map((sec) => (
+                <li class="flex items-start gap-2">
+                  <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-500" />
+                  <span>{sec}</span>
+                </li>
+              ))
+            }
+          </ul>
+          <div class="mt-5 pt-4 border-t border-[var(--border)]">
+            <a href="/apps/garage-pos#backend-api" class="text-xs font-semibold text-[var(--accent)] hover:underline">
+              Inspect 10+ REST API Modules &rarr;
+            </a>
+          </div>
+        </div>
+
+        <!-- Mobile Column -->
+        <div class="surface-card rounded-2xl p-6">
+          <div class="flex items-center justify-between">
+            <span class="font-mono text-xs font-semibold uppercase tracking-wider text-[var(--accent)]">
+              03 · Android Client
+            </span>
+            <span class="rounded bg-[var(--surface-elevated)] px-2 py-0.5 font-mono text-[11px] text-[var(--text-muted)]">
+              Compose + Retrofit
+            </span>
+          </div>
+          <h3 class="mt-3 text-xl font-bold text-[var(--text)]">{GARAGE_POS_DETAILS.mobile.name}</h3>
+          <p class="mt-2 text-sm text-[var(--text-muted)]">{GARAGE_POS_DETAILS.mobile.summary}</p>
+          <ul class="mt-4 space-y-2 text-xs leading-relaxed text-[var(--text-muted)]">
+            {
+              GARAGE_POS_DETAILS.mobile.screens.map((scr) => (
+                <li class="flex items-start gap-2">
+                  <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent)]" />
+                  <span>{scr}</span>
+                </li>
+              ))
+            }
+          </ul>
+          <div class="mt-5 pt-4 border-t border-[var(--border)] flex flex-wrap gap-4">
+            <a
+              href={GARAGE_POS_DETAILS.mobile.repoUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-xs font-semibold text-[var(--accent)] hover:underline"
+            >
+              View Mobile Repo ↗
+            </a>
+            <a href="/privacy/garage-pos" class="text-xs font-semibold text-[var(--text-muted)] hover:text-[var(--text)]">
+              Privacy Policy &rarr;
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Upwork Profile & Services -->
+  <section id="upwork" class="scroll-mt-20 border-b border-[var(--border)]">
+    <div class="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20">
+      <div class="surface-card rounded-2xl p-6 sm:p-10">
+        <div class="grid gap-10 lg:grid-cols-12 lg:items-start">
+          <div class="lg:col-span-7 space-y-5">
+            <div class="inline-flex items-center gap-2 rounded-full bg-[var(--emerald-soft)] px-3 py-1 text-xs font-semibold text-emerald-500">
+              <span class="h-2 w-2 rounded-full bg-emerald-500"></span>
+              <span>{UPWORK_PROFILE.availability}</span>
+            </div>
+
+            <div>
+              <p class="text-xs font-mono uppercase tracking-wider text-[var(--accent)]">
+                Work With Me on Upwork
+              </p>
+              <h2 class="mt-1 text-2xl font-bold text-[var(--text)] sm:text-3xl">
+                {SITE.founder} — {UPWORK_PROFILE.headline}
+              </h2>
+            </div>
+
+            <p class="text-sm leading-relaxed text-[var(--text-muted)] sm:text-base">
+              {UPWORK_PROFILE.summary}
+            </p>
+
+            <div>
+              <p class="text-xs font-semibold uppercase tracking-wider text-[var(--text)]">Core Engineering Stack</p>
+              <div class="mt-2.5 flex flex-wrap gap-2">
+                {
+                  UPWORK_PROFILE.skills.map((skill) => (
+                    <span class="rounded-lg border border-[var(--border)] bg-[var(--surface-elevated)] px-3 py-1 text-xs font-medium text-[var(--text)]">
+                      {skill}
+                    </span>
+                  ))
+                }
+              </div>
+            </div>
+
+            <div class="flex flex-wrap gap-3 pt-2">
+              <a
+                href={CONTACT.upworkUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-2 rounded-xl bg-[var(--accent)] px-5 py-3 text-sm font-semibold text-slate-950 shadow-sm transition-opacity hover:opacity-90"
+              >
+                <span>View Upwork Profile ↗</span>
+              </a>
+              <a
+                href={`mailto:${CONTACT.email}?subject=Project%20Inquiry%20via%20R2Ops`}
+                class="inline-flex items-center gap-2 rounded-xl border border-[var(--border-strong)] bg-[var(--surface)] px-5 py-3 text-sm font-semibold text-[var(--text)] transition-colors hover:border-[var(--accent)]"
+              >
+                <span>Email Directly</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 space-y-3">
+            {
+              UPWORK_PROFILE.offerings.map((offer) => (
+                <div class="surface-elevated rounded-xl p-4">
+                  <h3 class="text-sm font-bold text-[var(--text)]">{offer.title}</h3>
+                  <p class="mt-1 text-xs leading-relaxed text-[var(--text-muted)]">{offer.description}</p>
+                  <p class="mt-2 font-mono text-[11px] text-[var(--accent)]">{offer.deliverables}</p>
+                </div>
+              ))
+            }
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="scroll-mt-20">
+    <div class="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20">
+      <div class="grid gap-10 lg:grid-cols-12">
+        <div class="lg:col-span-5 space-y-5">
+          <p class="text-xs font-mono font-semibold uppercase tracking-widest text-[var(--accent)]">
+            Get in Touch
+          </p>
+          <h2 class="text-3xl font-bold text-[var(--text)] sm:text-4xl">Contact {SITE.brandName}</h2>
+          <p class="text-sm leading-relaxed text-[var(--text-muted)] sm:text-base">
+            Have an Android app idea, need a custom POS or workshop system, or want to discuss a contract on Upwork?
+            Reach out directly—no contact forms collecting unnecessary tracking data.
+          </p>
+
+          <div class="space-y-3 pt-2">
+            <div class="surface-card flex items-center justify-between gap-3 rounded-xl p-4">
+              <div class="min-w-0">
+                <p class="text-xs font-medium text-[var(--text-muted)]">Direct Email</p>
+                <a
+                  href={`mailto:${CONTACT.email}`}
+                  class="block truncate font-mono text-sm font-semibold text-[var(--text)] hover:text-[var(--accent)]"
+                >
+                  {CONTACT.email}
+                </a>
+              </div>
+              <button
+                type="button"
+                id="copy-email-btn"
+                data-email={CONTACT.email}
+                class="shrink-0 rounded-lg border border-[var(--border)] bg-[var(--surface-elevated)] px-3 py-1.5 text-xs font-semibold text-[var(--text)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
+              >
+                Copy
+              </button>
+            </div>
+
+            <a
+              href={CONTACT.upworkUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="surface-card flex items-center justify-between gap-3 rounded-xl p-4 transition-colors hover:border-[var(--accent)]"
+            >
+              <div>
+                <p class="text-xs font-medium text-[var(--text-muted)]">Upwork</p>
+                <p class="font-mono text-sm font-semibold text-[var(--text)]">{CONTACT.upworkDisplayHandle}</p>
+              </div>
+              <span class="text-xs font-semibold text-[var(--accent)]">Open ↗</span>
+            </a>
+
+            <a
+              href={CONTACT.githubUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="surface-card flex items-center justify-between gap-3 rounded-xl p-4 transition-colors hover:border-[var(--accent)]"
+            >
+              <div>
+                <p class="text-xs font-medium text-[var(--text-muted)]">GitHub</p>
+                <p class="font-mono text-sm font-semibold text-[var(--text)]">{CONTACT.githubHandle}</p>
+              </div>
+              <span class="text-xs font-semibold text-[var(--accent)]">Repos ↗</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Zero-backend Mailto Composer -->
+        <div class="lg:col-span-7">
+          <form
+            id="mailto-form"
+            data-recipient={CONTACT.email}
+            class="surface-card rounded-2xl p-6 sm:p-8 space-y-4"
+          >
+            <div>
+              <h3 class="text-lg font-bold text-[var(--text)]">Quick Project Brief</h3>
+              <p class="mt-1 text-xs text-[var(--text-muted)]">
+                Opens your default email client pre-filled—zero server storage or third-party form scripts required.
+              </p>
+            </div>
+
+            <div class="grid gap-4 sm:grid-cols-2">
+              <div>
+                <label for="contact-name" class="block text-xs font-semibold text-[var(--text)]">
+                  Your Name
+                </label>
+                <input
+                  id="contact-name"
+                  name="name"
+                  type="text"
+                  required
+                  placeholder="Alex Rivera"
+                  class="mt-1.5 w-full rounded-xl border border-[var(--border)] bg-[var(--surface-elevated)] px-3.5 py-2.5 text-sm text-[var(--text)] placeholder:text-[var(--text-muted)]/60 focus:border-[var(--accent)] focus:outline-none"
+                />
+              </div>
+
+              <div>
+                <label for="contact-topic" class="block text-xs font-semibold text-[var(--text)]">
+                  Project Type
+                </label>
+                <select
+                  id="contact-topic"
+                  name="topic"
+                  class="mt-1.5 w-full rounded-xl border border-[var(--border)] bg-[var(--surface-elevated)] px-3.5 py-2.5 text-sm text-[var(--text)] focus:border-[var(--accent)] focus:outline-none"
+                >
+                  <option value="Android App (Kotlin / Compose)">Android App (Kotlin / Compose)</option>
+                  <option value="Garage POS Deployment / Customization">Garage POS Deployment / Customization</option>
+                  <option value="Full-Stack Web App / REST API">Full-Stack Web App / REST API</option>
+                  <option value="Upwork Contract Inquiry">Upwork Contract Inquiry</option>
+                  <option value="App Support / Privacy Request">App Support / Privacy Request</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label for="contact-message" class="block text-xs font-semibold text-[var(--text)]">
+                Message
+              </label>
+              <textarea
+                id="contact-message"
+                name="message"
+                rows="4"
+                required
+                placeholder="Tell me briefly about your app, timeline, or support question..."
+                class="mt-1.5 w-full rounded-xl border border-[var(--border)] bg-[var(--surface-elevated)] px-3.5 py-2.5 text-sm text-[var(--text)] placeholder:text-[var(--text-muted)]/60 focus:border-[var(--accent)] focus:outline-none"
+              ></textarea>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+              <span class="text-xs text-[var(--text-muted)]">Timezone: {SITE.timezone}</span>
+              <button
+                type="submit"
+                class="inline-flex items-center gap-2 rounded-xl bg-[var(--accent)] px-5 py-2.5 text-sm font-semibold text-slate-950 transition-opacity hover:opacity-90"
+              >
+                <span>Compose Email &rarr;</span>
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script is:inline>
+    (() => {
+      const copyBtn = document.getElementById('copy-email-btn');
+      if (copyBtn) {
+        copyBtn.addEventListener('click', async () => {
+          const email = copyBtn.getAttribute('data-email');
+          if (!email) return;
+          try {
+            await navigator.clipboard.writeText(email);
+            const orig = copyBtn.textContent;
+            copyBtn.textContent = 'Copied!';
+            setTimeout(() => {
+              copyBtn.textContent = orig;
+            }, 1800);
+          } catch {
+            window.location.href = `mailto:${email}`;
+          }
+        });
+      }
+
+      const form = document.getElementById('mailto-form');
+      if (form) {
+        form.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const recipient = form.getAttribute('data-recipient') || '';
+          const name = document.getElementById('contact-name')?.value?.trim() || '';
+          const topic = document.getElementById('contact-topic')?.value || 'R2Ops Inquiry';
+          const msg = document.getElementById('contact-message')?.value?.trim() || '';
+          const subject = encodeURIComponent(`[R2Ops] ${topic} — ${name}`);
+          const body = encodeURIComponent(`Hi Asela,\n\nName: ${name}\nTopic: ${topic}\n\n${msg}\n`);
+          window.location.href = `mailto:${recipient}?subject=${subject}&body=${body}`;
+        });
+      }
+    })();
+  </script>
+</BaseLayout>

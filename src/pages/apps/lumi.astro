@@ -1,0 +1,186 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import ScreenshotCarousel from '@/components/ScreenshotCarousel.astro';
+import { APPS, LUMI_DETAILS } from '@/data/apps';
+import { CONTACT } from '@/data/site';
+
+const lumiApp = APPS.find((app) => app.slug === 'lumi')!;
+---
+
+<BaseLayout
+  title="Lumi — Privacy-First Cycle & Fertility Tracker | R2Ops"
+  description="Lumi (com.nebulatech.lumi) — offline-first Kotlin & Jetpack Compose cycle and fertility tracker with 3 phase-adaptive layouts, BBT/LH logging, and biometric protection."
+  canonicalPath="/apps/lumi"
+>
+  <!-- Hero -->
+  <section class="border-b border-[var(--border)] bg-engineering-grid">
+    <div class="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16">
+      <nav aria-label="Breadcrumb" class="mb-5 flex items-center gap-2 text-xs text-[var(--text-muted)]">
+        <a href="/" class="hover:text-[var(--accent)]">Home</a>
+        <span>/</span>
+        <a href="/#apps" class="hover:text-[var(--accent)]">Apps</a>
+        <span>/</span>
+        <span class="text-[var(--text)] font-medium">Lumi</span>
+      </nav>
+
+      <div class="flex flex-wrap items-center gap-2.5">
+        <span class="rounded-full bg-[var(--accent-soft)] px-3 py-1 text-xs font-semibold text-[var(--accent)]">
+          {lumiApp.platformLabel}
+        </span>
+        <span class="rounded-full border border-[var(--border)] bg-[var(--surface)] px-3 py-1 font-mono text-xs text-[var(--text-muted)]">
+          {lumiApp.packageOrDomain}
+        </span>
+        <span class="rounded-full border border-emerald-500/30 bg-[var(--emerald-soft)] px-3 py-1 text-xs font-semibold text-emerald-500">
+          {lumiApp.status}
+        </span>
+      </div>
+
+      <h1 class="mt-4 max-w-3xl text-3xl font-bold tracking-tight text-[var(--text)] sm:text-5xl">
+        {LUMI_DETAILS.title}
+      </h1>
+      <p class="mt-4 max-w-2xl text-base leading-relaxed text-[var(--text-muted)]">
+        {LUMI_DETAILS.subtitle}
+      </p>
+
+      <div class="mt-7 flex flex-wrap gap-3">
+        <a
+          href={LUMI_DETAILS.repoUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 rounded-xl bg-[var(--accent)] px-4 py-2.5 text-xs font-semibold text-slate-950 transition-opacity hover:opacity-90"
+        >
+          View Lumi on GitHub ↗
+        </a>
+        <a
+          href="/privacy/lumi"
+          class="inline-flex items-center gap-2 rounded-xl border border-[var(--border-strong)] bg-[var(--surface)] px-4 py-2.5 text-xs font-semibold text-[var(--text)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
+        >
+          Lumi Privacy Policy &rarr;
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4-Screenshot Carousel -->
+  <ScreenshotCarousel
+    id="lumi-screenshots"
+    appName="Lumi"
+    screenshots={lumiApp.screenshots}
+    orientation={lumiApp.screenshotOrientation}
+    folderPath="public/screenshots/lumi/"
+  />
+
+  <!-- 3 Adaptive Layouts -->
+  <section class="border-b border-[var(--border)]">
+    <div class="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16">
+      <p class="font-mono text-xs font-semibold uppercase tracking-wider text-[var(--accent)]">
+        Phase-Aware UI
+      </p>
+      <h2 class="mt-2 text-2xl font-bold text-[var(--text)] sm:text-3xl">
+        3 Adaptive Home Screen Layouts
+      </h2>
+      <p class="mt-2 max-w-2xl text-sm text-[var(--text-muted)]">
+        Lumi reshapes its home experience automatically based on the active biological phase calculated by the rolling cycle engine.
+      </p>
+
+      <div class="mt-8 grid gap-5 md:grid-cols-3">
+        {
+          LUMI_DETAILS.adaptiveLayouts.map((item) => (
+            <div class="surface-card rounded-2xl p-6">
+              <span class="font-mono text-[11px] font-semibold text-[var(--accent)]">{item.layoutKey}</span>
+              <h3 class="mt-2 text-lg font-bold text-[var(--text)]">{item.name}</h3>
+              <p class="mt-1 text-xs font-medium text-emerald-500">{item.phases}</p>
+              <p class="mt-3 text-sm leading-relaxed text-[var(--text-muted)]">{item.description}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Phase Calculation Engine & Biomarkers -->
+  <section class="border-b border-[var(--border)] bg-[var(--surface)]/40">
+    <div class="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16">
+      <div class="grid gap-10 lg:grid-cols-12">
+        <div class="lg:col-span-6 space-y-4">
+          <p class="font-mono text-xs font-semibold uppercase tracking-wider text-[var(--accent)]">
+            Mathematical Engine
+          </p>
+          <h2 class="text-2xl font-bold text-[var(--text)]">Cycle &amp; Phase Calculation</h2>
+          <p class="text-sm text-[var(--text-muted)]">
+            Rolling historical averages calibrate predictions from onboarding baselines and continuously refine as flows are logged.
+          </p>
+          <div class="space-y-2.5 pt-2">
+            {
+              LUMI_DETAILS.phaseEngine.map((row) => (
+                <div class="surface-card flex flex-col justify-between gap-1 rounded-xl px-4 py-3 sm:flex-row sm:items-center">
+                  <span class="text-xs font-semibold text-[var(--text)]">{row.label}</span>
+                  <code class="font-mono text-xs text-[var(--accent)]">{row.formula}</code>
+                </div>
+              ))
+            }
+          </div>
+        </div>
+
+        <div class="lg:col-span-6 space-y-6">
+          <div class="surface-card rounded-2xl p-6">
+            <h3 class="text-base font-bold text-[var(--text)]">Daily Logging &amp; Biomarkers</h3>
+            <ul class="mt-4 space-y-2.5 text-sm text-[var(--text-muted)]">
+              {
+                LUMI_DETAILS.biomarkers.map((bio) => (
+                  <li class="flex items-start gap-2.5">
+                    <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent)]" />
+                    <span>{bio}</span>
+                  </li>
+                ))
+              }
+            </ul>
+          </div>
+
+          <div class="surface-card rounded-2xl p-6">
+            <h3 class="text-base font-bold text-[var(--text)]">Android Architecture &amp; Stack</h3>
+            <div class="mt-3 flex flex-wrap gap-2">
+              {
+                LUMI_DETAILS.techStack.map((tech) => (
+                  <span class="rounded-lg border border-[var(--border)] bg-[var(--surface-elevated)] px-3 py-1 font-mono text-xs text-[var(--text)]">
+                    {tech}
+                  </span>
+                ))
+              }
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Privacy & Contact CTA -->
+  <section class="mx-auto max-w-6xl px-4 py-14 sm:px-6">
+    <div class="surface-card flex flex-col justify-between gap-6 rounded-2xl p-6 sm:flex-row sm:items-center sm:p-8">
+      <div>
+        <h2 class="text-xl font-bold text-[var(--text)] sm:text-2xl">
+          Privacy-First Health Architecture
+        </h2>
+        <p class="mt-1.5 text-sm text-[var(--text-muted)]">
+          Cycle logs stay locally in Room SQLite with optional biometric gating and zero health-data telemetry.
+        </p>
+      </div>
+      <div class="flex flex-wrap gap-3 shrink-0">
+        <a
+          href="/privacy/lumi"
+          class="rounded-xl bg-[var(--accent)] px-4 py-2.5 text-sm font-semibold text-slate-950 transition-opacity hover:opacity-90"
+        >
+          Read Lumi Privacy Policy &rarr;
+        </a>
+        <a
+          href={CONTACT.upworkUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="rounded-xl border border-[var(--border-strong)] bg-[var(--surface-elevated)] px-4 py-2.5 text-sm font-semibold text-[var(--text)]"
+        >
+          Hire on Upwork ↗
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

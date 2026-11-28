@@ -1,0 +1,120 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { CONTACT, SITE } from '@/data/site';
+
+const policies = [
+  {
+    name: 'Garage POS',
+    slug: '/privacy/garage-pos',
+    identifier: 'com.nebulatech.garagepos · Web FE & BE',
+    model: 'Workshop Cloud / Self-Hosted REST API',
+    highlights: [
+      'Stores workshop operational records (customers, vehicles, job cards, invoices, cash sessions)',
+      'Uses JWT Bearer tokens and httpOnly refresh cookies for staff sessions',
+      'Optional web camera permission strictly for barcode scanning (no photos stored)',
+    ],
+  },
+  {
+    name: 'Lumi',
+    slug: '/privacy/lumi',
+    identifier: 'com.nebulatech.lumi · Android',
+    model: 'Local-First Health Storage + Crash Diagnostics',
+    highlights: [
+      'Cycle logs, BBT, LH tests, and symptoms stay on-device in Room SQLite with optional biometric lock',
+      'Health entries are never uploaded to ad networks or included in analytics payloads',
+      'Uses Firebase Crashlytics/Analytics solely for app stability & anonymous UI diagnostics',
+    ],
+  },
+  {
+    name: 'InstallmentPulse',
+    slug: '/privacy/installment-pulse',
+    identifier: 'com.nebulatech.installmentpulse · Android',
+    model: '100% Offline · AES-256 SQLCipher',
+    highlights: [
+      'Declares zero INTERNET permission—cannot transmit financial data off your phone',
+      'Opt-in Bank Notification Listener parses alerts locally via regex (never requests READ_SMS)',
+      'Protected with Android Keystore passphrase, biometric lock, and FLAG_SECURE screen privacy',
+    ],
+  },
+  {
+    name: 'R2Ops Website',
+    slug: '/privacy/r2ops',
+    identifier: 'r2ops.com · Static Web',
+    model: 'Zero-Tracking Static Nginx Site',
+    highlights: [
+      'Zero advertising pixels, third-party ad cookies, or behavioral profiling',
+      'Stores only your light/dark theme preference locally in browser localStorage',
+      'Email or Upwork inquiries are handled voluntarily when you initiate contact',
+    ],
+  },
+];
+---
+
+<BaseLayout
+  title={`Privacy Policies | ${SITE.brandName}`}
+  description="Dedicated, standalone Privacy Policy pages for every R2Ops application: Garage POS, Lumi, InstallmentPulse, and the R2Ops website."
+  canonicalPath="/privacy"
+>
+  <section class="border-b border-[var(--border)] bg-engineering-grid">
+    <div class="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16">
+      <p class="font-mono text-xs font-semibold uppercase tracking-widest text-[var(--accent)]">
+        R2Ops Legal &amp; Compliance
+      </p>
+      <h1 class="mt-2 text-3xl font-bold tracking-tight text-[var(--text)] sm:text-4xl">
+        Privacy Policy Center
+      </h1>
+      <p class="mt-3 max-w-2xl text-sm leading-relaxed text-[var(--text-muted)] sm:text-base">
+        Every application built under <strong class="text-[var(--text)]">{SITE.legalEntity}</strong> maintains its own
+        dedicated, permanent Privacy Policy page describing exact permissions, storage models, and user controls.
+      </p>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16">
+    <div class="grid gap-6 md:grid-cols-2">
+      {
+        policies.map((pol) => (
+          <article class="surface-card flex flex-col justify-between rounded-2xl p-6">
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="rounded-full bg-[var(--accent-soft)] px-3 py-1 text-xs font-semibold text-[var(--accent)]">
+                  {pol.model}
+                </span>
+                <span class="font-mono text-[11px] text-[var(--text-muted)]">{pol.identifier}</span>
+              </div>
+
+              <h2 class="mt-4 text-2xl font-bold text-[var(--text)]">{pol.name}</h2>
+
+              <ul class="mt-4 space-y-2 text-sm text-[var(--text-muted)]">
+                {pol.highlights.map((h) => (
+                  <li class="flex items-start gap-2.5">
+                    <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent)]" />
+                    <span>{h}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div class="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--border)] pt-4">
+              <code class="font-mono text-xs text-[var(--text-muted)]">{SITE.domain}{pol.slug}</code>
+              <a
+                href={pol.slug}
+                class="inline-flex items-center gap-1.5 rounded-lg bg-[var(--accent)] px-3.5 py-2 text-xs font-semibold text-slate-950 transition-opacity hover:opacity-90"
+              >
+                Read Full Policy &rarr;
+              </a>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+
+    <div class="surface-elevated mt-10 rounded-2xl p-6 text-sm text-[var(--text-muted)]">
+      Questions about data handling, deletion requests, or security disclosures? Contact{' '}
+      <a href={`mailto:${CONTACT.email}`} class="font-semibold text-[var(--accent)] underline">
+        {CONTACT.email}
+      </a>
+      .
+    </div>
+  </section>
+</BaseLayout>

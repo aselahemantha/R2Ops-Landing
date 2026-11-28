@@ -1,0 +1,84 @@
+---
+import PrivacyLayout from '@/layouts/PrivacyLayout.astro';
+import { CONTACT, SITE } from '@/data/site';
+
+const toc = [
+  { id: 'overview', label: '1. Static Website Overview' },
+  { id: 'local-storage', label: '2. Browser Storage & Cookies' },
+  { id: 'server-logs', label: '3. Web Server Logs' },
+  { id: 'contact-links', label: '4. Email, Upwork & External Links' },
+  { id: 'contact', label: '5. Contact' },
+];
+
+const glance = [
+  { label: 'Site Architecture', value: 'Static HTML (Zero Trackers)' },
+  { label: 'Cookies', value: 'Zero Advertising Cookies' },
+  { label: 'Browser Storage', value: 'Theme Preference Only' },
+  { label: 'Contact Forms', value: 'Client Mailto Only' },
+];
+---
+
+<PrivacyLayout
+  appName="R2Ops Website"
+  pageTitle={`R2Ops Website Privacy Policy | ${SITE.brandName}`}
+  description="Privacy Policy for the R2Ops studio website (r2ops.com) — static showcase, contact links, and zero-tracking policy."
+  packageOrScope="r2ops.com"
+  platformBadge="Static Web"
+  effectiveDate="November 28, 2026"
+  lastUpdated="November 28, 2026"
+  glance={glance}
+  toc={toc}
+  canonicalPath="/privacy/r2ops"
+>
+  <section id="overview">
+    <h2>1. Static Website Overview</h2>
+    <p>
+      This Privacy Policy explains how <strong>{SITE.brandName}</strong> ({SITE.domain}), operated by {SITE.founder},
+      handles visitor information when you browse our portfolio and documentation pages.
+    </p>
+    <p>
+      This website is compiled as static HTML/CSS and does not run third-party ad networks, behavioral analytics scripts,
+      or marketing pixels.
+    </p>
+  </section>
+
+  <section id="local-storage">
+    <h2>2. Browser Storage &amp; Cookies</h2>
+    <p>
+      {SITE.brandName} sets <strong>zero</strong> tracking or advertising cookies. If you toggle between dark and light
+      appearance modes, the site stores only the string <code>"dark"</code> or <code>"light"</code> under the{' '}
+      <code>theme</code> key in your browser’s local <code>localStorage</code> so your preference persists across page
+      loads.
+    </p>
+  </section>
+
+  <section id="server-logs">
+    <h2>3. Web Server Logs</h2>
+    <p>
+      Like standard static web servers (Nginx), basic HTTP access and error logs (such as requested URL path, timestamp,
+      HTTP status code, and client IP address) may be processed temporarily by server infrastructure solely for uptime,
+      abuse prevention, and operational troubleshooting.
+    </p>
+  </section>
+
+  <section id="contact-links">
+    <h2>4. Email, Upwork &amp; External Links</h2>
+    <p>
+      The quick brief builder on the homepage constructs a standard <code>mailto:</code> link locally in your browser—no
+      form data is transmitted to our server.
+    </p>
+    <p>
+      When you follow external links to <strong>Upwork</strong> or <strong>GitHub</strong>, or email us directly at{' '}
+      <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>, your interaction is governed by those platforms’
+      respective privacy policies or our direct email correspondence.
+    </p>
+  </section>
+
+  <section id="contact">
+    <h2>5. Contact</h2>
+    <p>
+      Questions about this website or any R2Ops product can be directed to <strong>{SITE.founder}</strong> at{' '}
+      <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>.
+    </p>
+  </section>
+</PrivacyLayout>

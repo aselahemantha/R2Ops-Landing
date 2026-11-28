@@ -1,0 +1,98 @@
+---
+import BrandLogo from '@/components/BrandLogo.astro';
+import { CONTACT, SITE } from '@/data/site';
+
+const privacyLinks = [
+  { label: 'Privacy Center', href: '/privacy' },
+  { label: 'Garage POS Privacy Policy', href: '/privacy/garage-pos' },
+  { label: 'Lumi Privacy Policy', href: '/privacy/lumi' },
+  { label: 'InstallmentPulse Privacy Policy', href: '/privacy/installment-pulse' },
+  { label: 'R2Ops Website Privacy Policy', href: '/privacy/r2ops' },
+];
+---
+
+<footer class="border-t border-[var(--border)] bg-[var(--surface)]/70">
+  <div class="mx-auto max-w-6xl px-4 py-12 sm:px-6">
+    <div class="grid gap-10 md:grid-cols-12">
+      <div class="md:col-span-5 space-y-4">
+        <BrandLogo size="md" showTagline={true} />
+        <p class="max-w-sm text-sm leading-relaxed text-[var(--text-muted)]">
+          Independent software engineering studio by <strong class="text-[var(--text)]">{SITE.founder}</strong>.
+          Building privacy-first Android apps, workshop POS platforms, and lean static web architectures.
+        </p>
+        <div class="inline-flex items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--surface-elevated)] px-3 py-1 text-xs font-mono text-[var(--text-muted)]">
+          <span class="h-2 w-2 rounded-full bg-emerald-500"></span>
+          <span>Zero-JS Static Output · Astro + Nginx</span>
+        </div>
+      </div>
+
+      <div class="md:col-span-2 space-y-3">
+        <h2 class="text-xs font-semibold uppercase tracking-wider text-[var(--text)]">Studio</h2>
+        <ul class="space-y-2 text-sm text-[var(--text-muted)]">
+          <li><a href="/#apps" class="hover:text-[var(--accent)] transition-colors">Apps Showcase</a></li>
+          <li><a href="/apps/garage-pos" class="hover:text-[var(--accent)] transition-colors">Garage POS</a></li>
+          <li><a href="/#upwork" class="hover:text-[var(--accent)] transition-colors">Upwork Profile</a></li>
+          <li><a href="/#contact" class="hover:text-[var(--accent)] transition-colors">Contact</a></li>
+        </ul>
+      </div>
+
+      <div class="md:col-span-3 space-y-3">
+        <h2 class="text-xs font-semibold uppercase tracking-wider text-[var(--text)]">
+          Privacy Policies
+        </h2>
+        <ul class="space-y-2 text-sm text-[var(--text-muted)]">
+          {
+            privacyLinks.map((item) => (
+              <li>
+                <a href={item.href} class="hover:text-[var(--accent)] transition-colors">
+                  {item.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <div class="md:col-span-2 space-y-3">
+        <h2 class="text-xs font-semibold uppercase tracking-wider text-[var(--text)]">Connect</h2>
+        <ul class="space-y-2 text-sm text-[var(--text-muted)]">
+          <li>
+            <a
+              href={`mailto:${CONTACT.email}`}
+              class="hover:text-[var(--accent)] transition-colors break-all"
+            >
+              {CONTACT.email}
+            </a>
+          </li>
+          <li>
+            <a
+              href={CONTACT.upworkUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="hover:text-[var(--accent)] transition-colors"
+            >
+              Upwork Profile ↗
+            </a>
+          </li>
+          <li>
+            <a
+              href={CONTACT.githubUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="hover:text-[var(--accent)] transition-colors"
+            >
+              GitHub ({CONTACT.githubHandle}) ↗
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div
+      class="mt-10 flex flex-col items-start justify-between gap-3 border-t border-[var(--border)] pt-6 text-xs text-[var(--text-muted)] sm:flex-row sm:items-center"
+    >
+      <p>&copy; {SITE.copyrightYear} {SITE.legalEntity}. All rights reserved.</p>
+      <p>{SITE.location}</p>
+    </div>
+  </div>
+</footer>

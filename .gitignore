@@ -1,0 +1,37 @@
+# Build & Astro artifacts
+dist/
+.astro/
+.cache/
+*.tsbuildinfo
+
+# Dependencies
+node_modules/
+
+# Environment & local server overrides
+.env
+.env.*
+!.env.example
+nginx.conf
+
+# Logs & package manager debug files
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# OS & Editor files
+.DS_Store
+._*
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.swp
+*.swo
+*~
+
+# Coverage & temporary folders
+coverage/
+tmp/
+.tmp/

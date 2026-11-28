@@ -1,0 +1,144 @@
+---
+import PrivacyLayout from '@/layouts/PrivacyLayout.astro';
+import { CONTACT, SITE } from '@/data/site';
+
+const toc = [
+  { id: 'scope', label: '1. Scope (Web FE, Backend API & Android)' },
+  { id: 'data-collected', label: '2. Operational Data Processed' },
+  { id: 'auth-cookies', label: '3. Authentication, Tokens & Cookies' },
+  { id: 'permissions', label: '4. Device Permissions (Camera & Network)' },
+  { id: 'whatsapp-tracking', label: '5. Customer Repair Tracking & WhatsApp' },
+  { id: 'security-rbac', label: '6. Access Control & Security' },
+  { id: 'retention', label: '7. Data Retention & Deletion Requests' },
+  { id: 'contact', label: '8. Contact & Support' },
+];
+
+const glance = [
+  { label: 'Clients Covered', value: 'Web FE + Android + REST BE' },
+  { label: 'Auth Security', value: 'JWT + httpOnly Refresh Cookie' },
+  { label: 'Camera Usage', value: 'Live Barcode Scan Only' },
+  { label: 'Ad Tracking', value: 'None (B2B Workshop Tool)' },
+];
+---
+
+<PrivacyLayout
+  appName="Garage POS"
+  pageTitle={`Garage POS Privacy Policy | ${SITE.brandName}`}
+  description="Privacy Policy covering the Garage POS Web Frontend, REST Backend API, and GaragePosMobile Android app (com.nebulatech.garagepos)."
+  packageOrScope="com.nebulatech.garagepos · Web FE & BE"
+  platformBadge="Web FE · REST API · Android"
+  effectiveDate="November 28, 2026"
+  lastUpdated="November 28, 2026"
+  glance={glance}
+  toc={toc}
+  canonicalPath="/privacy/garage-pos"
+>
+  <section id="scope">
+    <h2>1. Scope (Web FE, Backend API &amp; Android)</h2>
+    <p>
+      This Privacy Policy applies to the <strong>Garage POS</strong> software suite developed by {SITE.legalEntity},
+      including the <strong>Garage-Pos-FE</strong> web dashboard, the <strong>Garage-Pos-BE</strong> REST backend
+      (<code>/api/v1</code>), and the <strong>GaragePosMobile</strong> Android application (
+      <code>com.nebulatech.garagepos</code>).
+    </p>
+    <p>
+      Garage POS is a business operations platform used by automotive repair workshops and service centers to manage job
+      cards, parts inventory, billing, cash drawers, and customer repair updates. The respective workshop operator acts as
+      the data controller for customer and vehicle records entered into their Garage POS instance.
+    </p>
+  </section>
+
+  <section id="data-collected">
+    <h2>2. Operational Data Processed</h2>
+    <p>When authorized workshop staff use Garage POS, the backend database processes the following operational data:</p>
+    <ul>
+      <li>
+        <strong>Staff User Accounts:</strong> Staff names, usernames/emails, hashed passwords, and role assignments
+        (e.g., Owner/Admin, Cashier, Mechanic).
+      </li>
+      <li>
+        <strong>Customer &amp; Vehicle Records:</strong> Customer names, phone numbers, vehicle license plate numbers,
+        vehicle make/model, odometer/service notes, and historical repair records.
+      </li>
+      <li>
+        <strong>Job Cards, Inventory &amp; Billing:</strong> Labor services, spare part SKUs/barcodes, stock adjustments,
+        invoices, line-item discounts, payment methods, and cash drawer open/close session totals.
+      </li>
+      <li>
+        <strong>Workshop Settings:</strong> Garage display name, currency preferences, and receipt configuration.
+      </li>
+    </ul>
+  </section>
+
+  <section id="auth-cookies">
+    <h2>3. Authentication, Tokens &amp; Cookies</h2>
+    <ul>
+      <li>
+        <strong>Access &amp; Refresh Tokens:</strong> Garage POS authenticates staff via short-lived Bearer JWT access
+        tokens and strictly necessary <code>httpOnly</code> refresh cookies (<code>/api/v1/auth/refresh</code>), managed
+        on Android via <code>PersistentCookieJar</code>.
+      </li>
+      <li>
+        <strong>Zero Advertising Cookies:</strong> Garage POS does not use third-party advertising cookies, analytics
+        trackers, or cross-site behavioral profiling.
+      </li>
+    </ul>
+  </section>
+
+  <section id="permissions">
+    <h2>4. Device Permissions (Camera &amp; Network)</h2>
+    <ul>
+      <li>
+        <strong>Network Access (<code>INTERNET</code>):</strong> Required by the Android app and Web frontend to
+        communicate over HTTPS with the configured Garage POS backend API.
+      </li>
+      <li>
+        <strong>Camera (Web Barcode Scanner — Optional):</strong> On the web frontend, if a staff user opens the
+        optional SKU/barcode scanner (<code>html5-qrcode</code>) for parts inventory or job cards, browser camera access
+        is used strictly in real time to decode barcodes. Camera frames are never recorded, uploaded, or stored.
+      </li>
+    </ul>
+  </section>
+
+  <section id="whatsapp-tracking">
+    <h2>5. Customer Repair Tracking &amp; WhatsApp Links</h2>
+    <p>
+      Workshop staff may optionally generate a tokenized public repair status link (<code>/track/:token</code>) and open
+      a pre-filled WhatsApp message (<code>https://wa.me/...</code>) to notify a customer about vehicle progress.
+    </p>
+    <ul>
+      <li>Messages are initiated manually by workshop staff through their own WhatsApp client.</li>
+      <li>
+        Public tracking links display only job status and service progress for that specific repair token—never staff
+        data, cash drawer figures, or unrelated customer records.
+      </li>
+    </ul>
+  </section>
+
+  <section id="security-rbac">
+    <h2>6. Access Control &amp; Security</h2>
+    <p>
+      All API routes enforce server-side authentication and Role-Based Access Control (RBAC). Sensitive operations such
+      as voiding invoices, managing staff passwords, adjusting cash sessions, and changing workshop settings are
+      restricted to authorized roles.
+    </p>
+  </section>
+
+  <section id="retention">
+    <h2>7. Data Retention &amp; Deletion Requests</h2>
+    <p>
+      Operational records remain stored in the workshop’s configured backend database for as long as the workshop
+      operates its account or as required for accounting/tax compliance. Vehicle owners or staff members requesting
+      correction or deletion of personal contact records should contact the service center directly, or reach out to{' '}
+      <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a> for hosted demo/instance inquiries.
+    </p>
+  </section>
+
+  <section id="contact">
+    <h2>8. Contact &amp; Support</h2>
+    <p>
+      For technical support, security disclosures, or privacy questions regarding Garage POS, contact{' '}
+      <strong>{SITE.founder}</strong> at <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>.
+    </p>
+  </section>
+</PrivacyLayout>

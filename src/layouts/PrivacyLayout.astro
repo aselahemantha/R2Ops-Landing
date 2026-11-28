@@ -1,0 +1,177 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { CONTACT } from '@/data/site';
+
+export interface TocItem {
+  id: string;
+  label: string;
+}
+
+export interface GlanceItem {
+  label: string;
+  value: string;
+}
+
+interface Props {
+  appName: string;
+  pageTitle: string;
+  description: string;
+  packageOrScope: string;
+  platformBadge: string;
+  lastUpdated: string;
+  effectiveDate: string;
+  glance: GlanceItem[];
+  toc: TocItem[];
+  canonicalPath: string;
+}
+
+const {
+  appName,
+  pageTitle,
+  description,
+  packageOrScope,
+  platformBadge,
+  lastUpdated,
+  effectiveDate,
+  glance,
+  toc,
+  canonicalPath,
+} = Astro.props;
+
+const otherPolicies = [
+  { name: 'Garage POS', href: '/privacy/garage-pos' },
+  { name: 'Lumi', href: '/privacy/lumi' },
+  { name: 'InstallmentPulse', href: '/privacy/installment-pulse' },
+  { name: 'R2Ops Website', href: '/privacy/r2ops' },
+];
+---
+
+<BaseLayout title={pageTitle} description={description} canonicalPath={canonicalPath}>
+  <div class="border-b border-[var(--border)] bg-[var(--surface)]/60">
+    <div class="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-12">
+      <nav aria-label="Breadcrumb" class="mb-5 flex items-center gap-2 text-xs text-[var(--text-muted)]">
+        <a href="/" class="hover:text-[var(--accent)]">Home</a>
+        <span>/</span>
+        <a href="/privacy" class="hover:text-[var(--accent)]">Privacy Policies</a>
+        <span>/</span>
+        <span class="text-[var(--text)] font-medium">{appName}</span>
+      </nav>
+
+      <div class="flex flex-wrap items-center gap-2.5">
+        <span
+          class="inline-flex items-center rounded-full bg-[var(--accent-soft)] px-3 py-1 text-xs font-semibold text-[var(--accent)]"
+        >
+          {platformBadge}
+        </span>
+        <span
+          class="inline-flex items-center rounded-full border border-[var(--border)] bg-[var(--surface-elevated)] px-3 py-1 font-mono text-xs text-[var(--text-muted)]"
+        >
+          {packageOrScope}
+        </span>
+      </div>
+
+      <div class="mt-4 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+        <div>
+          <h1 class="text-3xl font-bold tracking-tight text-[var(--text)] sm:text-4xl">
+            {appName} — Privacy Policy
+          </h1>
+          <p class="mt-2 max-w-2xl text-sm text-[var(--text-muted)] sm:text-base">{description}</p>
+        </div>
+        <button
+          type="button"
+          onclick="window.print()"
+          class="no-print inline-flex shrink-0 items-center gap-2 self-start rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3.5 py-2 text-xs font-medium text-[var(--text)] hover:border-[var(--border-strong)] sm:self-auto"
+        >
+          Print / Save PDF
+        </button>
+      </div>
+
+      <div class="mt-5 flex flex-wrap gap-x-6 gap-y-2 text-xs text-[var(--text-muted)]">
+        <span><strong class="text-[var(--text)]">Effective Date:</strong> {effectiveDate}</span>
+        <span><strong class="text-[var(--text)]">Last Updated:</strong> {lastUpdated}</span>
+        <span>
+          <strong class="text-[var(--text)]">Privacy Contact:</strong>{' '}
+          <a href={`mailto:${CONTACT.email}`} class="text-[var(--accent)] underline">
+            {CONTACT.email}
+          </a>
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <div class="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-14">
+    <!-- Privacy At a Glance -->
+    <div class="mb-12 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+      {
+        glance.map((item) => (
+          <div class="surface-card rounded-xl p-4">
+            <p class="text-[11px] font-semibold uppercase tracking-wider text-[var(--text-muted)]">
+              {item.label}
+            </p>
+            <p class="mt-1.5 text-sm font-semibold text-[var(--text)]">{item.value}</p>
+          </div>
+        ))
+      }
+    </div>
+
+    <div class="grid gap-10 lg:grid-cols-12">
+      <!-- Sticky TOC Sidebar -->
+      <aside class="lg:col-span-4 xl:col-span-3">
+        <div class="lg:sticky lg:top-24 space-y-6">
+          <div class="surface-card rounded-xl p-5">
+            <h2 class="text-xs font-semibold uppercase tracking-wider text-[var(--text)]">
+              On This Page
+            </h2>
+            <ul class="mt-3 space-y-2 text-sm">
+              {
+                toc.map((item) => (
+                  <li>
+                    <a
+                      href={`#${item.id}`}
+                      class="block text-[var(--text-muted)] transition-colors hover:text-[var(--accent)]"
+                    >
+                      {item.label}
+                    </a>
+                  </li>
+                ))
+              }
+            </ul>
+          </div>
+
+          <div class="surface-card rounded-xl p-5">
+            <h2 class="text-xs font-semibold uppercase tracking-wider text-[var(--text)]">
+              All App Policies
+            </h2>
+            <ul class="mt-3 space-y-2 text-sm">
+              {
+                otherPolicies.map((pol) => {
+                  const active = canonicalPath === pol.href;
+                  return (
+                    <li>
+                      <a
+                        href={pol.href}
+                        aria-current={active ? 'page' : undefined}
+                        class={`block rounded-md px-2 py-1 transition-colors ${
+                          active
+                            ? 'bg-[var(--accent-soft)] font-semibold text-[var(--accent)]'
+                            : 'text-[var(--text-muted)] hover:text-[var(--text)]'
+                        }`}
+                      >
+                        {pol.name}
+                      </a>
+                    </li>
+                  );
+                })
+              }
+            </ul>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Legal Content -->
+      <article class="prose-legal max-w-3xl lg:col-span-8 xl:col-span-9">
+        <slot />
+      </article>
+    </div>
+  </div>
+</BaseLayout>

@@ -1,0 +1,147 @@
+---
+import PrivacyLayout from '@/layouts/PrivacyLayout.astro';
+import { CONTACT, SITE } from '@/data/site';
+
+const toc = [
+  { id: 'overview', label: '1. 100% Offline Architecture' },
+  { id: 'notification-disclosure', label: '2. Bank Notification Listener Disclosure' },
+  { id: 'encryption', label: '3. AES-256 Encryption & Screen Privacy' },
+  { id: 'permissions', label: '4. Permissions & What We Never Request' },
+  { id: 'backups-exports', label: '5. Encrypted Backups & CSV Exports' },
+  { id: 'third-parties', label: '6. Zero Third-Party SDKs or Ads' },
+  { id: 'deletion', label: '7. Data Retention & Deletion' },
+  { id: 'contact', label: '8. Contact & Policy Updates' },
+];
+
+const glance = [
+  { label: 'Network Access', value: 'Zero INTERNET Permission' },
+  { label: 'Database Encryption', value: 'AES-256 SQLCipher + Keystore' },
+  { label: 'SMS Permission', value: 'Never Requests READ_SMS' },
+  { label: 'Cloud / Analytics', value: 'None (100% On-Device)' },
+];
+---
+
+<PrivacyLayout
+  appName="InstallmentPulse"
+  pageTitle={`InstallmentPulse Privacy Policy | ${SITE.brandName}`}
+  description="Privacy Policy for InstallmentPulse (com.nebulatech.installmentpulse) — 100% offline, encrypted credit card & installment tracker."
+  packageOrScope="com.nebulatech.installmentpulse"
+  platformBadge="Android App (100% Offline)"
+  effectiveDate="November 28, 2026"
+  lastUpdated="November 28, 2026"
+  glance={glance}
+  toc={toc}
+  canonicalPath="/privacy/installment-pulse"
+>
+  <section id="overview">
+    <h2>1. 100% Offline Architecture</h2>
+    <p>
+      <strong>InstallmentPulse</strong> (<code>com.nebulatech.installmentpulse</code>), built by {SITE.legalEntity}, is
+      a privacy-first personal finance utility for tracking credit card installment plans, monthly deductions, and
+      amortization schedules.
+    </p>
+    <p>
+      InstallmentPulse does <strong>not</strong> declare Android’s <code>INTERNET</code> permission. Because the app has
+      no network capability, your card profiles, installment amounts, merchant names, and bank alerts cannot be uploaded
+      to any server or third party.
+    </p>
+  </section>
+
+  <section id="notification-disclosure">
+    <h2>2. Bank Notification Listener Disclosure (Prominent Notice)</h2>
+    <p>
+      InstallmentPulse offers an <strong>optional</strong> auto-detection feature powered by Android’s{' '}
+      <code>BankNotificationListenerService</code> (<code>BIND_NOTIFICATION_LISTENER_SERVICE</code>):
+    </p>
+    <ul>
+      <li>
+        <strong>Strictly Opt-In:</strong> Auto-detection is disabled by default and requires explicit user consent and
+        manual activation inside Android System Settings.
+      </li>
+      <li>
+        <strong>What Is Read Locally:</strong> When enabled, the listener inspects incoming bank or card alert
+        notifications on your device solely to match local regex patterns for installment conversions, monthly
+        deductions, statements, or payments.
+      </li>
+      <li>
+        <strong>Share-to-App Alternative:</strong> You can leave Notification Access off completely and instead use
+        Android’s <em>Share</em> sheet (<code>ACTION_SEND</code>) to forward individual SMS or alert text to
+        InstallmentPulse manually, or enter plans by hand.
+      </li>
+      <li>
+        <strong>Zero Transmission:</strong> Notification text is processed transiently in memory on your phone and is never
+        sent over any network.
+      </li>
+    </ul>
+  </section>
+
+  <section id="encryption">
+    <h2>3. AES-256 Encryption &amp; Screen Privacy</h2>
+    <ul>
+      <li>
+        <strong>SQLCipher AES-256 Database:</strong> All installment plans, cards, and parsed review queue items are
+        stored in an encrypted Room database protected by SQLCipher, with the encryption passphrase secured via the{' '}
+        <strong>Android Keystore</strong>.
+      </li>
+      <li>
+        <strong>System Cloud Backup Disabled:</strong> The Android manifest explicitly sets{' '}
+        <code>android:allowBackup="false"</code> so raw app data is excluded from automatic unencrypted OS backups.
+      </li>
+      <li>
+        <strong>Biometric Lock &amp; FLAG_SECURE:</strong> You can enable fingerprint/face unlock and{' '}
+        <code>FLAG_SECURE</code> screen protection to block screenshots and hide sensitive numbers in Android’s Recent
+        Apps switcher.
+      </li>
+    </ul>
+  </section>
+
+  <section id="permissions">
+    <h2>4. Permissions &amp; What We Never Request</h2>
+    <ul>
+      <li>
+        <code>POST_NOTIFICATIONS</code>: Used exclusively to fire local installment deduction and due-date reminders via
+        WorkManager.
+      </li>
+      <li>
+        <code>BIND_NOTIFICATION_LISTENER_SERVICE</code> (Optional): Used only if you explicitly opt into automatic bank
+        notification parsing.
+      </li>
+      <li>
+        <strong>Permissions Never Requested:</strong> InstallmentPulse never requests <code>READ_SMS</code>,{' '}
+        <code>RECEIVE_SMS</code>, <code>INTERNET</code>, Contacts, or Location permissions.
+      </li>
+    </ul>
+  </section>
+
+  <section id="backups-exports">
+    <h2>5. Encrypted Backups &amp; CSV Exports</h2>
+    <p>
+      InstallmentPulse lets you generate local CSV exports or password-protected encrypted backups to a storage location
+      you choose via Android’s file picker. Once exported, safeguarding that file is under your control.
+    </p>
+  </section>
+
+  <section id="third-parties">
+    <h2>6. Zero Third-Party SDKs or Ads</h2>
+    <p>
+      InstallmentPulse contains no advertising SDKs, no crash-reporting telemetry, no analytics trackers, and no external
+      API calls.
+    </p>
+  </section>
+
+  <section id="deletion">
+    <h2>7. Data Retention &amp; Deletion</h2>
+    <p>
+      All records remain on your device until you remove them. You can wipe all data at any time using the{' '}
+      <strong>Clear All Data</strong> option in Settings or by uninstalling InstallmentPulse.
+    </p>
+  </section>
+
+  <section id="contact">
+    <h2>8. Contact &amp; Policy Updates</h2>
+    <p>
+      If you have questions about InstallmentPulse’s offline security model or this Privacy Policy, contact{' '}
+      <strong>{SITE.founder}</strong> at <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>.
+    </p>
+  </section>
+</PrivacyLayout>
