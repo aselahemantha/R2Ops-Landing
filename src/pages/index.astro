@@ -23,19 +23,19 @@ import { CONTACT, SITE, UPWORK_PROFILE } from '@/data/site';
           class="inline-flex items-center gap-2 rounded-full border border-[var(--border-strong)] bg-[var(--surface)]/90 px-3.5 py-1 text-xs font-medium text-[var(--text-muted)] shadow-xs"
         >
           <span class="h-2 w-2 rounded-full bg-emerald-500"></span>
-          <span>R<sup class="font-mono text-[var(--accent)]">2</sup>Ops Studio · {SITE.founder}</span>
+          <span>R<sup class="font-mono text-[var(--accent)]">2</sup>Ops Studio</span>
           <span class="text-[var(--border-strong)]">|</span>
-          <span class="font-mono text-[var(--accent)]">Android · Web · POS</span>
+          <span class="font-mono text-[var(--accent)]">Android · Web · Backend</span>
         </div>
 
         <h1 class="mt-6 text-4xl font-bold tracking-tight text-[var(--text)] sm:text-5xl lg:text-6xl">
-          Privacy-first mobile apps &amp; <span class="text-[var(--accent)]">full-stack systems</span>, built lean.
+          Native mobile apps &amp; <span class="text-[var(--accent)]">full-stack systems</span>, built end to end.
         </h1>
 
         <p class="mt-5 max-w-2xl text-base leading-relaxed text-[var(--text-muted)] sm:text-lg">
-          R<sup class="font-mono text-[var(--accent)]">2</sup>Ops is the engineering studio of {SITE.founder}—shipping
-          offline-first Android applications, full-stack business operations platforms, and web marketplaces served as
-          zero-JS static HTML for ultra-low VPS overhead.
+          R<sup class="font-mono text-[var(--accent)]">2</sup>Ops is an independent software engineering studio building
+          native Android applications, full-stack business operations platforms, and modern web applications—designed,
+          engineered, and shipped end to end.
         </p>
 
         <div class="mt-8 flex flex-wrap items-center gap-3">
@@ -91,14 +91,14 @@ import { CONTACT, SITE, UPWORK_PROFILE } from '@/data/site';
           <p class="mt-1 text-xs text-[var(--text-muted)]">React 18, /api/v1 REST, RBAC, Billing &amp; Microservices</p>
         </div>
         <div class="surface-card rounded-xl p-4">
-          <p class="text-xs font-mono uppercase tracking-wider text-[var(--accent)]">App Showcases</p>
-          <p class="mt-1 text-sm font-semibold text-[var(--text)]">Dedicated Product Pages</p>
-          <p class="mt-1 text-xs text-[var(--text-muted)]">4-screen carousels, architecture &amp; Play Store policies</p>
+          <p class="text-xs font-mono uppercase tracking-wider text-[var(--accent)]">Product Delivery</p>
+          <p class="mt-1 text-sm font-semibold text-[var(--text)]">End-to-End Ownership</p>
+          <p class="mt-1 text-xs text-[var(--text-muted)]">UI architecture, backend contracts &amp; Play Store releases</p>
         </div>
         <div class="surface-card rounded-xl p-4">
-          <p class="text-xs font-mono uppercase tracking-wider text-[var(--accent)]">VPS Footprint</p>
-          <p class="mt-1 text-sm font-semibold text-[var(--text)]">~10–20 MB RAM (Nginx)</p>
-          <p class="mt-1 text-xs text-[var(--text-muted)]">Astro + Tailwind static HTML, zero JS bloat</p>
+          <p class="text-xs font-mono uppercase tracking-wider text-[var(--accent)]">Cloud &amp; Shipping</p>
+          <p class="mt-1 text-sm font-semibold text-[var(--text)]">Docker &amp; CI/CD Pipelines</p>
+          <p class="mt-1 text-xs text-[var(--text-muted)]">Automated builds, container delivery &amp; clean releases</p>
         </div>
       </div>
     </div>
@@ -216,7 +216,7 @@ import { CONTACT, SITE, UPWORK_PROFILE } from '@/data/site';
                 Work With Me on Upwork
               </p>
               <h2 class="mt-1 text-2xl font-bold text-[var(--text)] sm:text-3xl">
-                {SITE.founder} — {UPWORK_PROFILE.headline}
+                R<sup class="font-mono text-[var(--accent)]">2</sup>Ops — {UPWORK_PROFILE.headline}
               </h2>
             </div>
 
@@ -441,7 +441,7 @@ import { CONTACT, SITE, UPWORK_PROFILE } from '@/data/site';
           const topic = document.getElementById('contact-topic')?.value || 'R2Ops Inquiry';
           const msg = document.getElementById('contact-message')?.value?.trim() || '';
           const subject = encodeURIComponent(`[R²Ops] ${topic} — ${name}`);
-          const body = encodeURIComponent(`Hi Asela,\n\nName: ${name}\nTopic: ${topic}\n\n${msg}\n`);
+          const body = encodeURIComponent(`Hi R²Ops Team,\n\nName: ${name}\nTopic: ${topic}\n\n${msg}\n`);
           window.location.href = `mailto:${recipient}?subject=${subject}&body=${body}`;
         });
       }

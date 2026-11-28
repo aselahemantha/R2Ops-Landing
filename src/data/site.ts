@@ -5,14 +5,13 @@
 
 export const SITE = {
   brandName: 'R²Ops',
-  tagline: 'Software Studio · Mobile, Web & Workshop POS Systems',
+  tagline: 'Software Studio · Android, Web & Backend Systems',
   description:
-    'R²Ops is the software engineering studio of Asela Hemantha — building privacy-first Android apps, full-stack Garage POS platforms, and lightweight web systems.',
+    'R²Ops is an independent software engineering studio building native Android apps, scalable backend APIs, and modern web applications.',
   domain: 'https://r2ops.com',
   // LOGO SWAP: Replace `public/logo.svg` directly, OR point `logoPath` to `/logo.png` / `/logo.webp`.
   logoPath: '/logo.svg',
   logoAlt: 'R²Ops Studio Logo',
-  founder: 'Asela Hemantha',
   legalEntity: 'R²Ops (NebulaTech Apps)',
   location: 'Sri Lanka · Remote Worldwide',
   timezone: 'UTC+5:30 (IST)',
@@ -25,7 +24,7 @@ export const CONTACT = {
   githubHandle: '@aselahemantha',
   // TODO: Replace with your exact Upwork freelancer or agency profile URL
   upworkUrl: 'https://www.upwork.com/freelancers/YOUR_UPWORK_ID',
-  upworkDisplayHandle: 'Asela Hemantha · Upwork',
+  upworkDisplayHandle: 'R²Ops · Upwork',
   // Optional: uncomment or fill in when ready to display
   linkedinUrl: '',
   whatsappNumber: '',
@@ -35,7 +34,7 @@ export const UPWORK_PROFILE = {
   headline: 'Senior Android (Kotlin / Jetpack Compose) & Full-Stack Web Engineer',
   availability: 'Open for Contract & Milestone Projects',
   summary:
-    'I design and ship production mobile applications, full-stack business operations platforms (POS, billing, inventory), and ultra-fast static web experiences tailored for lean VPS infrastructure.',
+    'I design and ship production Android applications, full-stack business operations platforms (POS, billing, inventory), and modern web applications from architecture to release.',
   skills: [
     'Kotlin & Jetpack Compose',
     'Clean Architecture & MVI',
@@ -44,13 +43,13 @@ export const UPWORK_PROFILE = {
     'Astro & Tailwind CSS',
     'REST APIs, JWT & RBAC',
     'POS, Billing & Inventory Systems',
-    'Linux VPS, Nginx & Docker',
+    'Docker & GitHub Actions CI/CD',
   ],
   offerings: [
     {
       title: 'Android App Engineering',
       description:
-        'Offline-first Kotlin & Jetpack Compose apps with Room/SQLCipher encryption, biometric locks, WorkManager, and Google Play–ready architecture.',
+        'Native Kotlin & Jetpack Compose apps with Clean Architecture, MVI, Room/SQLCipher encryption, biometric locks, and Play Store release pipelines.',
       deliverables: 'MVI Architecture · Material 3 UI · Release CI/CD',
     },
     {
@@ -60,10 +59,10 @@ export const UPWORK_PROFILE = {
       deliverables: 'Web Frontend · REST Backend · Android Client',
     },
     {
-      title: 'High-Speed Static Web & VPS Setup',
+      title: 'Modern Web Apps & API Integration',
       description:
-        'Zero-JS-by-default Astro sites and React dashboards tuned for minimal RAM (~10–20 MB on Nginx), clean SEO, and automated deployment.',
-      deliverables: 'Astro + Tailwind · Nginx Config · Technical SEO',
+        'Responsive React, TypeScript, and Astro web applications integrated with REST APIs, role-based authentication, and automated Docker delivery.',
+      deliverables: 'React & TypeScript · REST APIs · Docker CI/CD',
     },
   ],
 } as const;

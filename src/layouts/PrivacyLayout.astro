@@ -23,6 +23,7 @@ interface Props {
   glance: GlanceItem[];
   toc: TocItem[];
   canonicalPath: string;
+  appPageHref?: string;
 }
 
 const {
@@ -36,14 +37,8 @@ const {
   glance,
   toc,
   canonicalPath,
+  appPageHref,
 } = Astro.props;
-
-const otherPolicies = [
-  { name: 'Garage POS', href: '/privacy/garage-pos' },
-  { name: 'Lumi', href: '/privacy/lumi' },
-  { name: 'InstallmentPulse', href: '/privacy/installment-pulse' },
-  { name: 'R2Ops Website', href: '/privacy/r2ops' },
-];
 ---
 
 <BaseLayout title={pageTitle} description={description} canonicalPath={canonicalPath}>
@@ -52,9 +47,22 @@ const otherPolicies = [
       <nav aria-label="Breadcrumb" class="mb-5 flex items-center gap-2 text-xs text-[var(--text-muted)]">
         <a href="/" class="hover:text-[var(--accent)]">Home</a>
         <span>/</span>
-        <a href="/privacy" class="hover:text-[var(--accent)]">Privacy Policies</a>
-        <span>/</span>
-        <span class="text-[var(--text)] font-medium">{appName}</span>
+        {
+          appPageHref ? (
+            <>
+              <a href={appPageHref} class="hover:text-[var(--accent)]">
+                {appName}
+              </a>
+              <span>/</span>
+            </>
+          ) : (
+            <>
+              <span>{appName}</span>
+              <span>/</span>
+            </>
+          )
+        }
+        <span class="text-[var(--text)] font-medium">Privacy Policy</span>
       </nav>
 
       <div class="flex flex-wrap items-center gap-2.5">
@@ -117,7 +125,18 @@ const otherPolicies = [
     <div class="grid gap-10 lg:grid-cols-12">
       <!-- Sticky TOC Sidebar -->
       <aside class="lg:col-span-4 xl:col-span-3">
-        <div class="lg:sticky lg:top-24 space-y-6">
+        <div class="lg:sticky lg:top-24 space-y-4">
+          {
+            appPageHref && (
+              <a
+                href={appPageHref}
+                class="surface-card flex items-center justify-between rounded-xl px-4 py-3 text-xs font-semibold text-[var(--text)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
+              >
+                <span>&larr; Back to {appName}</span>
+              </a>
+            )
+          }
+
           <div class="surface-card rounded-xl p-5">
             <h2 class="text-xs font-semibold uppercase tracking-wider text-[var(--text)]">
               On This Page
@@ -134,34 +153,6 @@ const otherPolicies = [
                     </a>
                   </li>
                 ))
-              }
-            </ul>
-          </div>
-
-          <div class="surface-card rounded-xl p-5">
-            <h2 class="text-xs font-semibold uppercase tracking-wider text-[var(--text)]">
-              All App Policies
-            </h2>
-            <ul class="mt-3 space-y-2 text-sm">
-              {
-                otherPolicies.map((pol) => {
-                  const active = canonicalPath === pol.href;
-                  return (
-                    <li>
-                      <a
-                        href={pol.href}
-                        aria-current={active ? 'page' : undefined}
-                        class={`block rounded-md px-2 py-1 transition-colors ${
-                          active
-                            ? 'bg-[var(--accent-soft)] font-semibold text-[var(--accent)]'
-                            : 'text-[var(--text-muted)] hover:text-[var(--text)]'
-                        }`}
-                      >
-                        {pol.name}
-                      </a>
-                    </li>
-                  );
-                })
               }
             </ul>
           </div>

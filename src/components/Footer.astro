@@ -2,32 +2,20 @@
 import BrandLogo from '@/components/BrandLogo.astro';
 import { APPS } from '@/data/apps';
 import { CONTACT, SITE } from '@/data/site';
-
-const privacyLinks = [
-  { label: 'Privacy Center', href: '/privacy' },
-  { label: 'Garage POS Privacy Policy', href: '/privacy/garage-pos' },
-  { label: 'Lumi Privacy Policy', href: '/privacy/lumi' },
-  { label: 'InstallmentPulse Privacy Policy', href: '/privacy/installment-pulse' },
-  { label: 'R2Ops Website Privacy Policy', href: '/privacy/r2ops' },
-];
 ---
 
 <footer class="border-t border-[var(--border)] bg-[var(--surface)]/70">
   <div class="mx-auto max-w-6xl px-4 py-12 sm:px-6">
     <div class="grid gap-10 md:grid-cols-12">
-      <div class="md:col-span-5 space-y-4">
+      <div class="md:col-span-6 space-y-4">
         <BrandLogo size="md" />
         <p class="max-w-sm text-sm leading-relaxed text-[var(--text-muted)]">
-          Independent software engineering studio by <strong class="text-[var(--text)]">{SITE.founder}</strong>.
-          Building privacy-first Android apps, full-stack business platforms, and lean static web architectures.
+          Independent software engineering studio building native Android apps, full-stack business platforms,
+          and modern web applications.
         </p>
-        <div class="inline-flex items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--surface-elevated)] px-3 py-1 text-xs font-mono text-[var(--text-muted)]">
-          <span class="h-2 w-2 rounded-full bg-emerald-500"></span>
-          <span>Zero-JS Static Output · Astro + Nginx</span>
-        </div>
       </div>
 
-      <div class="md:col-span-2 space-y-3">
+      <div class="md:col-span-3 space-y-3">
         <h2 class="text-xs font-semibold uppercase tracking-wider text-[var(--text)]">Projects</h2>
         <ul class="space-y-2 text-sm text-[var(--text-muted)]">
           <li>
@@ -48,23 +36,6 @@ const privacyLinks = [
       </div>
 
       <div class="md:col-span-3 space-y-3">
-        <h2 class="text-xs font-semibold uppercase tracking-wider text-[var(--text)]">
-          Privacy Policies
-        </h2>
-        <ul class="space-y-2 text-sm text-[var(--text-muted)]">
-          {
-            privacyLinks.map((item) => (
-              <li>
-                <a href={item.href} class="hover:text-[var(--accent)] transition-colors">
-                  {item.label}
-                </a>
-              </li>
-            ))
-          }
-        </ul>
-      </div>
-
-      <div class="md:col-span-2 space-y-3">
         <h2 class="text-xs font-semibold uppercase tracking-wider text-[var(--text)]">Connect</h2>
         <ul class="space-y-2 text-sm text-[var(--text-muted)]">
           <li>

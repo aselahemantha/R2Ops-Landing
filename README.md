@@ -12,7 +12,6 @@ Static portfolio, dedicated app detail pages with 4-screenshot carousels, **Gara
 - `/apps/lumi` — Lumi (`com.nebulatech.lumi`) product page + 4-screenshot carousel
 - `/apps/installment-pulse` — InstallmentPulse (`com.nebulatech.installmentpulse`) product page + 4-screenshot carousel
 - `/apps/exotics-lanka` — Exotics.lk marketplace showcase + 4-screenshot carousel
-- `/privacy` — Privacy Policy Center
 - `/privacy/garage-pos` — Standalone Garage POS Privacy Policy
 - `/privacy/lumi` — Standalone Lumi Privacy Policy
 - `/privacy/installment-pulse` — Standalone InstallmentPulse Privacy Policy
