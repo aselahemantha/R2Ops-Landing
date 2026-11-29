@@ -1,6 +1,6 @@
 ---
 import PrivacyLayout from '@/layouts/PrivacyLayout.astro';
-import { CONTACT, SITE } from '@/data/site';
+import { CONTACT, LEGAL_DATES, SITE } from '@/data/site';
 
 const toc = [
   { id: 'overview', label: '1. 100% Offline Architecture' },
@@ -22,27 +22,27 @@ const glance = [
 ---
 
 <PrivacyLayout
-  appName="InstallmentPulse"
-  pageTitle={`InstallmentPulse Privacy Policy | ${SITE.brandName}`}
-  description="Privacy Policy for InstallmentPulse (com.nebulatech.installmentpulse) — 100% offline, encrypted credit card & installment tracker."
-  packageOrScope="com.nebulatech.installmentpulse"
+  appName="Tranche"
+  pageTitle={`Tranche Privacy Policy | ${SITE.brandName}`}
+  description="Privacy Policy for Tranche (com.r2ops.tranche) — 100% offline, encrypted credit card & installment tracker."
+  packageOrScope="com.r2ops.tranche"
   platformBadge="Android App (100% Offline)"
-  effectiveDate="November 28, 2026"
-  lastUpdated="November 28, 2026"
+  effectiveDate={LEGAL_DATES.effectiveDate}
+  lastUpdated={LEGAL_DATES.lastUpdated}
   glance={glance}
   toc={toc}
-  canonicalPath="/privacy/installment-pulse"
-  appPageHref="/apps/installment-pulse"
+  canonicalPath="/privacy/tranche"
+  appPageHref="/apps/tranche"
 >
   <section id="overview">
     <h2>1. 100% Offline Architecture</h2>
     <p>
-      <strong>InstallmentPulse</strong> (<code>com.nebulatech.installmentpulse</code>), built by {SITE.legalEntity}, is
+      <strong>Tranche</strong> (<code>com.r2ops.tranche</code>), built by {SITE.legalEntity}, is
       a privacy-first personal finance utility for tracking credit card installment plans, monthly deductions, and
       amortization schedules.
     </p>
     <p>
-      InstallmentPulse does <strong>not</strong> declare Android’s <code>INTERNET</code> permission. Because the app has
+      Tranche does <strong>not</strong> declare Android’s <code>INTERNET</code> permission. Because the app has
       no network capability, your card profiles, installment amounts, merchant names, and bank alerts cannot be uploaded
       to any server or third party.
     </p>
@@ -51,7 +51,7 @@ const glance = [
   <section id="notification-disclosure">
     <h2>2. Bank Notification Listener Disclosure (Prominent Notice)</h2>
     <p>
-      InstallmentPulse offers an <strong>optional</strong> auto-detection feature powered by Android’s{' '}
+      Tranche offers an <strong>optional</strong> auto-detection feature powered by Android’s{' '}
       <code>BankNotificationListenerService</code> (<code>BIND_NOTIFICATION_LISTENER_SERVICE</code>):
     </p>
     <ul>
@@ -67,7 +67,7 @@ const glance = [
       <li>
         <strong>Share-to-App Alternative:</strong> You can leave Notification Access off completely and instead use
         Android’s <em>Share</em> sheet (<code>ACTION_SEND</code>) to forward individual SMS or alert text to
-        InstallmentPulse manually, or enter plans by hand.
+        Tranche manually, or enter plans by hand.
       </li>
       <li>
         <strong>Zero Transmission:</strong> Notification text is processed transiently in memory on your phone and is never
@@ -108,7 +108,7 @@ const glance = [
         notification parsing.
       </li>
       <li>
-        <strong>Permissions Never Requested:</strong> InstallmentPulse never requests <code>READ_SMS</code>,{' '}
+        <strong>Permissions Never Requested:</strong> Tranche never requests <code>READ_SMS</code>,{' '}
         <code>RECEIVE_SMS</code>, <code>INTERNET</code>, Contacts, or Location permissions.
       </li>
     </ul>
@@ -117,7 +117,7 @@ const glance = [
   <section id="backups-exports">
     <h2>5. Encrypted Backups &amp; CSV Exports</h2>
     <p>
-      InstallmentPulse lets you generate local CSV exports or password-protected encrypted backups to a storage location
+      Tranche lets you generate local CSV exports or password-protected encrypted backups to a storage location
       you choose via Android’s file picker. Once exported, safeguarding that file is under your control.
     </p>
   </section>
@@ -125,7 +125,7 @@ const glance = [
   <section id="third-parties">
     <h2>6. Zero Third-Party SDKs or Ads</h2>
     <p>
-      InstallmentPulse contains no advertising SDKs, no crash-reporting telemetry, no analytics trackers, and no external
+      Tranche contains no advertising SDKs, no crash-reporting telemetry, no analytics trackers, and no external
       API calls.
     </p>
   </section>
@@ -134,14 +134,14 @@ const glance = [
     <h2>7. Data Retention &amp; Deletion</h2>
     <p>
       All records remain on your device until you remove them. You can wipe all data at any time using the{' '}
-      <strong>Clear All Data</strong> option in Settings or by uninstalling InstallmentPulse.
+      <strong>Clear All Data</strong> option in Settings or by uninstalling Tranche.
     </p>
   </section>
 
   <section id="contact">
     <h2>8. Contact &amp; Policy Updates</h2>
     <p>
-      If you have questions about InstallmentPulse’s offline security model or this Privacy Policy, contact{' '}
+      If you have questions about Tranche’s offline security model or this Privacy Policy, contact{' '}
       <strong>{SITE.legalEntity}</strong> at <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>.
     </p>
   </section>

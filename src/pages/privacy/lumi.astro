@@ -1,6 +1,6 @@
 ---
 import PrivacyLayout from '@/layouts/PrivacyLayout.astro';
-import { CONTACT, SITE } from '@/data/site';
+import { CONTACT, LEGAL_DATES, SITE } from '@/data/site';
 
 const toc = [
   { id: 'overview', label: '1. Overview & Privacy Philosophy' },
@@ -28,8 +28,8 @@ const glance = [
   description="Privacy Policy for Lumi (com.nebulatech.lumi) — Intelligent, Privacy-First Cycle & Fertility Tracker."
   packageOrScope="com.nebulatech.lumi"
   platformBadge="Android App"
-  effectiveDate="November 28, 2026"
-  lastUpdated="November 28, 2026"
+  effectiveDate={LEGAL_DATES.effectiveDate}
+  lastUpdated={LEGAL_DATES.lastUpdated}
   glance={glance}
   toc={toc}
   canonicalPath="/privacy/lumi"

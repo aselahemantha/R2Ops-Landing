@@ -21,16 +21,19 @@ export interface AppItem {
   features: FeatureCard[];
   detailUrl: string;
   liveUrl?: string;
+  icon?: string;
+  featureGraphic?: string;
   privacyUrl?: string;
   privacySummary?: string;
   screenshotOrientation: 'landscape' | 'portrait';
   screenshots: ScreenshotItem[];
+  mobileScreenshots?: ScreenshotItem[];
 }
 
 export const APPS: AppItem[] = [
   {
-    slug: 'garage-pos',
-    name: 'Garage POS',
+    slug: 'autoledger',
+    name: 'AutoLedger',
     tagline: 'Simple, Fast Workshop & Auto Service Management',
     platformLabel: 'Web & Android',
     badge: 'Workshop Management',
@@ -73,36 +76,63 @@ export const APPS: AppItem[] = [
           'Use the web console at your reception counter and the Android companion app for mechanics on the floor or owners on the move.',
       },
     ],
-    detailUrl: '/apps/garage-pos',
+    detailUrl: '/apps/autoledger',
     liveUrl: 'https://garage-pos-fe.vercel.app/',
-    privacyUrl: '/privacy/garage-pos',
+    icon: '/screenshots/garage-pos/icon.svg',
+    privacyUrl: '/privacy/autoledger',
     privacySummary:
       'Workshop customer, vehicle, and billing records stay private to your authorized staff accounts and are never shared with ad networks.',
     screenshotOrientation: 'landscape',
     screenshots: [
       {
         src: '/screenshots/garage-pos/screen-1.png',
-        alt: 'Garage POS Inventory & Stock Ledger showing parts, low-stock alerts, and LKR pricing',
+        alt: 'AutoLedger Inventory & Stock Ledger showing parts, low-stock alerts, and LKR pricing',
         title: 'Inventory & Stock Ledger',
         caption: 'Track spare parts on hand, spot low-stock items early, and restock in seconds.',
       },
       {
         src: '/screenshots/garage-pos/screen-2.png',
-        alt: 'Garage POS Workshop Service Catalog showing service categories, durations, and LKR rates',
+        alt: 'AutoLedger Workshop Service Catalog showing service categories, durations, and LKR rates',
         title: 'Workshop Service Catalog',
         caption: 'Standardize labor packages with clear durations, vehicle pricing, and LKR rates.',
       },
       {
         title: 'Live Workshop Job Board',
         src: '/screenshots/garage-pos/screen-3.png',
-        alt: 'Garage POS Live Workshop Job Board displaying Pending, In Progress, Completed, and Delivered columns',
+        alt: 'AutoLedger Live Workshop Job Board displaying Pending, In Progress, Completed, and Delivered columns',
         caption: 'Follow every vehicle from check-in to delivery and search by plate, phone, or job number.',
       },
       {
         src: '/screenshots/garage-pos/screen-4.png',
-        alt: 'Garage POS Cash Drawer & Sessions screen showing opening float input and shift checklist',
+        alt: 'AutoLedger Cash Drawer & Sessions screen showing opening float input and shift checklist',
         title: 'Cash Drawer & Shift Control',
         caption: 'Open shifts with a verified till float and balance cash collections accurately at close.',
+      },
+    ],
+    mobileScreenshots: [
+      {
+        src: '/screenshots/garage-pos-mobile/screen-1.png',
+        alt: 'AutoLedger mobile Today dashboard showing daily takings, vehicle status counts, and low-stock alerts',
+        title: 'Daily Takings Dashboard',
+        caption: 'Check daily takings, active vehicles, unpaid balances, and parts alerts right from your phone.',
+      },
+      {
+        src: '/screenshots/garage-pos-mobile/screen-2.png',
+        alt: 'AutoLedger mobile Today’s jobs screen showing Pending, In progress, Completed, and Delivered tabs',
+        title: 'Workshop Jobs Board',
+        caption: 'Track Pending, In progress, Completed, and Delivered vehicle jobs and create new jobs on the floor.',
+      },
+      {
+        src: '/screenshots/garage-pos-mobile/screen-3.png',
+        alt: 'AutoLedger mobile Reports screen showing total collected, total invoiced, receivables, and labor vs parts breakdown',
+        title: 'Financial Reports & Ledger',
+        caption: 'Monitor collections, invoiced totals, receivables, and labor vs parts across Today, Week, and 30-day views.',
+      },
+      {
+        src: '/screenshots/garage-pos-mobile/screen-4.png',
+        alt: 'AutoLedger mobile Stock screen showing auto spare parts, SKU codes, sell prices, and low-stock badges',
+        title: 'Parts & Stock Inventory',
+        caption: 'Search spare parts, filter low-stock items, and receive inventory directly from your mobile device.',
       },
     ],
   },
@@ -152,45 +182,47 @@ export const APPS: AppItem[] = [
       },
     ],
     detailUrl: '/apps/lumi',
+    icon: '/screenshots/lumi/icon.jpg',
+    featureGraphic: '/screenshots/lumi/feature-graphic.png',
     privacyUrl: '/privacy/lumi',
     privacySummary:
       'Your cycle, mood, and fertility entries never leave your phone and are never used for advertising.',
     screenshotOrientation: 'portrait',
     screenshots: [
       {
-        src: '/screenshots/lumi/screen-1.svg',
-        alt: 'Lumi Cycle Ring Home Screen preview',
-        title: 'Cycle Ring Home View',
-        caption: 'See your current cycle day, phase, and upcoming period countdown at a glance.',
+        src: '/screenshots/lumi/screen-1.png',
+        alt: 'Lumi Today screen showing cycle day 27, Late Luteal Phase, and quick daily symptom logging',
+        title: 'Today & Daily Symptom Log',
+        caption: 'See your current cycle day, phase summary, and quick flow or symptom logging in one tap.',
       },
       {
-        src: '/screenshots/lumi/screen-2.svg',
-        alt: 'Lumi Fertility and Ovulation Dashboard preview',
-        title: 'Fertility & Ovulation View',
-        caption: 'Quick access to fertile window predictions, temperature, and ovulation logs.',
+        src: '/screenshots/lumi/screen-2.png',
+        alt: 'Lumi interactive calendar displaying period, fertile window, and ovulation markers',
+        title: 'Interactive Cycle Calendar',
+        caption: 'View color-coded period, fertile window, and ovulation dates with upcoming cycle countdowns.',
       },
       {
-        src: '/screenshots/lumi/screen-3.svg',
-        alt: 'Lumi daily health logging sheet preview',
-        title: 'Daily Flow & Symptom Log',
-        caption: 'Log flow intensity, moods, and physical symptoms quickly each day.',
+        src: '/screenshots/lumi/screen-3.png',
+        alt: 'Lumi Insights screen showing hormone phase overview, daily tips, and recent cycle lengths',
+        title: 'Cycle Insights & Trends',
+        caption: 'Review hormone phase context, daily self-care insights, and your recent cycle length history.',
       },
       {
-        src: '/screenshots/lumi/screen-4.svg',
-        alt: 'Lumi interactive calendar and 30-day symptom trends preview',
-        title: 'Calendar & Monthly Trends',
-        caption: 'Spot recurring patterns across months with all records kept privately on your phone.',
+        src: '/screenshots/lumi/screen-4.png',
+        alt: 'Lumi Profile screen showing cycle settings, reminders, biometric lock, and privacy export',
+        title: 'Health Profile & Privacy',
+        caption: 'Manage cycle targets, reminders, biometric app lock, and private data export controls.',
       },
     ],
   },
   {
-    slug: 'installment-pulse',
-    name: 'InstallmentPulse',
+    slug: 'tranche',
+    name: 'Tranche',
     tagline: 'Know Exactly What Your Cards Cost Each Month',
     platformLabel: 'Android App',
-    badge: '100% Offline & Locked',
+    badge: 'Under Development · Offline',
     description:
-      'Keep every credit card installment plan, monthly EMI, and payoff date organized in one place. InstallmentPulse works completely offline with zero internet access so your financial details stay strictly yours.',
+      'Keep every credit card installment plan, monthly EMI, and payoff date organized in one place. Tranche works completely offline with zero internet access so your financial details stay strictly yours.',
     highlights: [
       'See total monthly card commitments and remaining payoffs at a glance',
       'Optional bank alert detection without reading your private SMS inbox',
@@ -228,35 +260,35 @@ export const APPS: AppItem[] = [
           'Export your installment schedule to a spreadsheet or create password-protected backup files whenever you switch phones.',
       },
     ],
-    detailUrl: '/apps/installment-pulse',
-    privacyUrl: '/privacy/installment-pulse',
+    detailUrl: '/apps/tranche',
+    privacyUrl: '/privacy/tranche',
     privacySummary:
-      'InstallmentPulse has zero internet access, zero ads, and keeps all card and installment records encrypted on your phone.',
+      'Tranche has zero internet access, zero ads, and keeps all card and installment records encrypted on your phone.',
     screenshotOrientation: 'portrait',
     screenshots: [
       {
-        src: '/screenshots/installment-pulse/screen-1.svg',
-        alt: 'InstallmentPulse monthly card overview preview',
-        title: 'Monthly Pulse & Cards',
-        caption: 'See your total monthly installment commitment across every credit card.',
+        src: '/screenshots/installment-pulse/screen-1.png',
+        alt: 'Tranche Overview dashboard showing monthly commitment cards, local card setup, and upcoming dues',
+        title: 'Overview & Card Setup',
+        caption: 'See monthly LKR commitments, upcoming dues in the next 7 days, and local-only card setup.',
       },
       {
-        src: '/screenshots/installment-pulse/screen-2.svg',
-        alt: 'InstallmentPulse payoff schedule detail preview',
-        title: 'Payoff Progress & Schedule',
-        caption: 'Track paid vs. remaining installments and exact monthly deductions.',
+        src: '/screenshots/installment-pulse/screen-2.png',
+        alt: 'Tranche Plans List screen with merchant search, category filters, and export controls',
+        title: 'Installment Plans Hub',
+        caption: 'Filter active and completed plans by card or category, sort by due date, and export schedules.',
       },
       {
-        src: '/screenshots/installment-pulse/screen-3.svg',
-        alt: 'InstallmentPulse alert review queue preview',
-        title: 'Bank Alert Review Queue',
-        caption: 'Review detected card alerts locally before adding them—no SMS inbox access needed.',
+        src: '/screenshots/installment-pulse/screen-3.png',
+        alt: 'Tranche Payment Schedule Calendar showing monthly commitment total and weekly deduction window',
+        title: 'Payment Schedule Calendar',
+        caption: 'Check monthly installment totals and inspect scheduled card deductions across each week.',
       },
       {
-        src: '/screenshots/installment-pulse/screen-4.svg',
-        alt: 'InstallmentPulse security and backup settings preview',
-        title: 'Offline Vault & Backups',
-        caption: 'Biometric lock, screen privacy, encrypted backups, and one-tap CSV export.',
+        src: '/screenshots/installment-pulse/screen-4.png',
+        alt: 'Tranche Settings screen showing reminder timing, quiet hours, biometric lock, and screen privacy toggles',
+        title: 'Privacy & Reminder Settings',
+        caption: 'Configure quiet hours, biometric or PIN lock, screen switcher privacy, and on-device alert detection.',
       },
     ],
   },

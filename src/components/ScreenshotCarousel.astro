@@ -125,7 +125,7 @@ const isPlaceholder = screenshots.every((s) => s.src.endsWith('.svg'));
                       src={shot.src}
                       alt={shot.alt}
                       loading={idx === 0 ? 'eager' : 'lazy'}
-                      class="aspect-[1/2] w-full rounded-[1.45rem] object-cover"
+                      class="block aspect-[9/20] w-full rounded-[1.45rem] bg-slate-950 object-contain"
                     />
                   </div>
                 </div>
@@ -152,7 +152,7 @@ const isPlaceholder = screenshots.every((s) => s.src.endsWith('.svg'));
                     src={shot.src}
                     alt={shot.alt}
                     loading={idx === 0 ? 'eager' : 'lazy'}
-                    class="aspect-[16/10] w-full object-cover"
+                    class="block aspect-[16/10] w-full bg-slate-950 object-contain"
                   />
                 </div>
                 <div class="mt-4 flex flex-col justify-between gap-2 sm:flex-row sm:items-center">
@@ -190,8 +190,8 @@ const isPlaceholder = screenshots.every((s) => s.src.endsWith('.svg'));
               src={shot.src}
               alt=""
               loading="lazy"
-              class={`shrink-0 rounded-md border border-[var(--border)] object-cover bg-slate-950 ${
-                isPortrait ? 'h-12 w-7' : 'h-10 w-16'
+              class={`shrink-0 rounded-md border border-[var(--border)] object-contain bg-slate-950 ${
+                isPortrait ? 'h-12 w-6' : 'h-10 w-16'
               }`}
             />
             <div class="min-w-0">

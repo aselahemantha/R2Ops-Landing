@@ -53,12 +53,32 @@ import { CONTACT, SITE } from '@/data/site';
           </li>
           <li>
             <a
+              href={CONTACT.whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="hover:text-[var(--accent)] transition-colors"
+            >
+              WhatsApp ({CONTACT.whatsappNumber}) ↗
+            </a>
+          </li>
+          <li>
+            <a
               href={CONTACT.upworkUrl}
               target="_blank"
               rel="noopener noreferrer"
               class="hover:text-[var(--accent)] transition-colors"
             >
               Upwork Profile ↗
+            </a>
+          </li>
+          <li>
+            <a
+              href={CONTACT.linkedinUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="hover:text-[var(--accent)] transition-colors"
+            >
+              LinkedIn ↗
             </a>
           </li>
           <li>

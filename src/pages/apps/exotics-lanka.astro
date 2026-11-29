@@ -11,6 +11,8 @@ const app = APPS.find((item) => item.slug === 'exotics-lanka')!;
   title={`${app.name} — ${app.tagline} | R²Ops`}
   description={app.description}
   canonicalPath={app.detailUrl}
+  appTheme="exotics-lanka"
+  ogImage={app.screenshots[0]?.src}
 >
   <!-- Hero -->
   <section class="border-b border-[var(--border)] bg-engineering-grid">
@@ -27,7 +29,7 @@ const app = APPS.find((item) => item.slug === 'exotics-lanka')!;
         <span class="rounded-full bg-[var(--accent-soft)] px-3 py-1 text-xs font-semibold text-[var(--accent)]">
           {app.platformLabel}
         </span>
-        <span class="rounded-full border border-[var(--border)] bg-[var(--surface)] px-3 py-1 text-xs font-medium text-emerald-500">
+        <span class="rounded-full border border-[var(--border)] bg-[var(--surface)] px-3 py-1 text-xs font-medium text-[var(--accent)]">
           {app.badge}
         </span>
       </div>

@@ -45,14 +45,15 @@ jobs:
 
       - name: Trigger Dokploy Deployment
         env:
+          DOKPLOY_URL: ${{ secrets.DOKPLOY_URL }}
           DOKPLOY_API_KEY: ${{ secrets.DOKPLOY_API_KEY }}
           DOKPLOY_APP_ID: ${{ secrets.DOKPLOY_APP_ID }}
         run: |
-          if [ -z "$DOKPLOY_API_KEY" ] || [ -z "$DOKPLOY_APP_ID" ]; then
-            echo "Missing DOKPLOY_API_KEY or DOKPLOY_APP_ID repository secret." >&2
+          if [ -z "$DOKPLOY_URL" ] || [ -z "$DOKPLOY_API_KEY" ] || [ -z "$DOKPLOY_APP_ID" ]; then
+            echo "Missing DOKPLOY_URL, DOKPLOY_API_KEY, or DOKPLOY_APP_ID repository secret." >&2
             exit 1
           fi
-          curl -fsS -X POST "https://panel.r2ops.com/api/application.deploy" \
+          curl -fsS -X POST "${DOKPLOY_URL%/}/api/application.deploy" \
             -H "Content-Type: application/json" \
             -H "x-api-key: $DOKPLOY_API_KEY" \
             -d "{\"applicationId\": \"$DOKPLOY_APP_ID\"}"

@@ -1,5 +1,5 @@
 /**
- * Central site configuration for R2Ops.
+ * Central site configuration for R²Ops.
  * Update your logo, domain, Upwork profile URL, and contact channels here.
  */
 
@@ -12,22 +12,27 @@ export const SITE = {
   // LOGO SWAP: Replace `public/logo.svg` directly, OR point `logoPath` to `/logo.png` / `/logo.webp`.
   logoPath: '/logo.svg',
   logoAlt: 'R²Ops Studio Logo',
-  legalEntity: 'R²Ops (NebulaTech Apps)',
+  legalEntity: 'R²Ops',
   location: 'Sri Lanka · Remote Worldwide',
   timezone: 'UTC+5:30 (IST)',
-  copyrightYear: 2026,
+  copyrightYear: new Date().getFullYear(),
+} as const;
+
+export const LEGAL_DATES = {
+  effectiveDate: 'November 29, 2026',
+  lastUpdated: 'November 29, 2026',
 } as const;
 
 export const CONTACT = {
   email: 'asela.hemantha.p@gmail.com',
   githubUrl: 'https://github.com/aselahemantha',
   githubHandle: '@aselahemantha',
-  // TODO: Replace with your exact Upwork freelancer or agency profile URL
-  upworkUrl: 'https://www.upwork.com/freelancers/YOUR_UPWORK_ID',
+  upworkUrl: 'https://www.upwork.com/freelancers/~01413e60383025ce58',
   upworkDisplayHandle: 'R²Ops · Upwork',
-  // Optional: uncomment or fill in when ready to display
-  linkedinUrl: '',
-  whatsappNumber: '',
+  linkedinUrl: 'https://www.linkedin.com/in/aselahemantha/',
+  linkedinHandle: 'in/aselahemantha',
+  whatsappNumber: '+94 76 569 3665',
+  whatsappUrl: 'https://wa.me/94765693665',
 } as const;
 
 export const UPWORK_PROFILE = {
@@ -45,7 +50,7 @@ export const UPWORK_PROFILE = {
     {
       title: 'Business & Workshop Software',
       description:
-        'Practical tools like Garage POS for managing job tracking, parts stock, billing, cash drawers, and customer updates.',
+        'Practical tools like AutoLedger for managing job tracking, parts stock, billing, cash drawers, and customer updates.',
       deliverables: 'Web Counter · Mobile Companion · Team Roles',
     },
     {

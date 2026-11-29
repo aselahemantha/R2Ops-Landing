@@ -1,6 +1,8 @@
 ---
 import PrivacyLayout from '@/layouts/PrivacyLayout.astro';
-import { CONTACT, SITE } from '@/data/site';
+import { CONTACT, LEGAL_DATES, SITE } from '@/data/site';
+
+const siteHost = new URL(SITE.domain).hostname;
 
 const toc = [
   { id: 'overview', label: '1. Static Website Overview' },
@@ -21,11 +23,11 @@ const glance = [
 <PrivacyLayout
   appName="R2Ops Website"
   pageTitle={`R2Ops Website Privacy Policy | ${SITE.brandName}`}
-  description="Privacy Policy for the R2Ops studio website (r2ops.com) — static showcase, contact links, and zero-tracking policy."
-  packageOrScope="r2ops.com"
+  description={`Privacy Policy for the ${SITE.brandName} studio website (${siteHost}) — static showcase, contact links, and zero-tracking policy.`}
+  packageOrScope={siteHost}
   platformBadge="Static Web"
-  effectiveDate="November 28, 2026"
-  lastUpdated="November 28, 2026"
+  effectiveDate={LEGAL_DATES.effectiveDate}
+  lastUpdated={LEGAL_DATES.lastUpdated}
   glance={glance}
   toc={toc}
   canonicalPath="/privacy/r2ops"

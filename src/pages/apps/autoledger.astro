@@ -4,13 +4,15 @@ import ScreenshotCarousel from '@/components/ScreenshotCarousel.astro';
 import { APPS } from '@/data/apps';
 import { CONTACT } from '@/data/site';
 
-const app = APPS.find((item) => item.slug === 'garage-pos')!;
+const app = APPS.find((item) => item.slug === 'autoledger')!;
 ---
 
 <BaseLayout
   title={`${app.name} — ${app.tagline} | R²Ops`}
   description={app.description}
   canonicalPath={app.detailUrl}
+  appTheme="autoledger"
+  ogImage={app.screenshots[0]?.src}
 >
   <!-- Hero -->
   <section class="border-b border-[var(--border)] bg-engineering-grid">
@@ -23,16 +25,30 @@ const app = APPS.find((item) => item.slug === 'garage-pos')!;
         <span class="text-[var(--text)] font-medium">{app.name}</span>
       </nav>
 
-      <div class="flex flex-wrap items-center gap-2.5">
-        <span class="rounded-full bg-[var(--accent-soft)] px-3 py-1 text-xs font-semibold text-[var(--accent)]">
-          {app.platformLabel}
-        </span>
-        <span class="rounded-full border border-[var(--border)] bg-[var(--surface)] px-3 py-1 text-xs font-medium text-emerald-500">
-          {app.badge}
-        </span>
+      <div class="flex flex-wrap items-center gap-4">
+        {
+          app.icon && (
+            <img
+              src={app.icon}
+              alt="AutoLedger app icon"
+              width="80"
+              height="80"
+              loading="eager"
+              class="h-16 w-16 shrink-0 rounded-[16px] border border-[var(--border)] bg-[#16171a] object-contain shadow-sm sm:h-20 sm:w-20"
+            />
+          )
+        }
+        <div class="flex flex-wrap items-center gap-2.5">
+          <span class="rounded-full bg-[var(--accent-soft)] px-3 py-1 text-xs font-semibold text-[var(--accent)]">
+            {app.platformLabel}
+          </span>
+          <span class="rounded-full border border-[var(--border)] bg-[var(--surface)] px-3 py-1 text-xs font-medium text-[var(--accent)]">
+            {app.badge}
+          </span>
+        </div>
       </div>
 
-      <h1 class="mt-4 max-w-3xl text-3xl font-bold tracking-tight text-[var(--text)] sm:text-5xl">
+      <h1 class="mt-5 max-w-3xl text-3xl font-bold tracking-tight text-[var(--text)] sm:text-5xl">
         {app.name} — {app.tagline}
       </h1>
       <p class="mt-4 max-w-2xl text-base leading-relaxed text-[var(--text-muted)]">
@@ -68,12 +84,24 @@ const app = APPS.find((item) => item.slug === 'garage-pos')!;
 
   <!-- 4-Screenshot Carousel -->
   <ScreenshotCarousel
-    id="garage-pos-screenshots"
+    id="autoledger-screenshots"
     appName={app.name}
     screenshots={app.screenshots}
     orientation={app.screenshotOrientation}
     folderPath="public/screenshots/garage-pos/"
   />
+
+  {
+    app.mobileScreenshots && (
+      <ScreenshotCarousel
+        id="autoledger-mobile-screenshots"
+        appName="AutoLedger Mobile App"
+        screenshots={app.mobileScreenshots}
+        orientation="portrait"
+        folderPath="public/screenshots/garage-pos-mobile/"
+      />
+    )
+  }
 
   <!-- Everyday Features Grid -->
   <section class="border-b border-[var(--border)]">
@@ -105,7 +133,7 @@ const app = APPS.find((item) => item.slug === 'garage-pos')!;
     <div class="surface-card flex flex-col justify-between gap-6 rounded-2xl p-6 sm:flex-row sm:items-center sm:p-8">
       <div>
         <h2 class="text-xl font-bold text-[var(--text)] sm:text-2xl">
-          Interested in Garage POS for your workshop?
+          Interested in AutoLedger for your workshop?
         </h2>
         <p class="mt-1.5 max-w-xl text-sm text-[var(--text-muted)]">
           {app.privacySummary}
@@ -135,7 +163,7 @@ const app = APPS.find((item) => item.slug === 'garage-pos')!;
           )
         }
         <a
-          href={`mailto:${CONTACT.email}?subject=Garage%20POS%20Inquiry`}
+          href={`mailto:${CONTACT.email}?subject=AutoLedger%20Inquiry`}
           class="rounded-xl border border-[var(--border-strong)] bg-[var(--surface)] px-4 py-2.5 text-sm font-semibold text-[var(--text)]"
         >
           Contact Us

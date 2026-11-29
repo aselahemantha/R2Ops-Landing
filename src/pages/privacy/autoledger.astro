@@ -1,6 +1,6 @@
 ---
 import PrivacyLayout from '@/layouts/PrivacyLayout.astro';
-import { CONTACT, SITE } from '@/data/site';
+import { CONTACT, LEGAL_DATES, SITE } from '@/data/site';
 
 const toc = [
   { id: 'scope', label: '1. Scope (Web FE, Backend API & Android)' },
@@ -22,36 +22,36 @@ const glance = [
 ---
 
 <PrivacyLayout
-  appName="Garage POS"
-  pageTitle={`Garage POS Privacy Policy | ${SITE.brandName}`}
-  description="Privacy Policy covering the Garage POS Web Frontend, REST Backend API, and GaragePosMobile Android app (com.nebulatech.garagepos)."
-  packageOrScope="com.nebulatech.garagepos · Web FE & BE"
+  appName="AutoLedger"
+  pageTitle={`AutoLedger Privacy Policy | ${SITE.brandName}`}
+  description="Privacy Policy covering the AutoLedger Web Frontend, REST Backend API, and AutoLedger Android app (com.r2ops.autoledger)."
+  packageOrScope="com.r2ops.autoledger · Web FE & BE"
   platformBadge="Web FE · REST API · Android"
-  effectiveDate="November 28, 2026"
-  lastUpdated="November 28, 2026"
+  effectiveDate={LEGAL_DATES.effectiveDate}
+  lastUpdated={LEGAL_DATES.lastUpdated}
   glance={glance}
   toc={toc}
-  canonicalPath="/privacy/garage-pos"
-  appPageHref="/apps/garage-pos"
+  canonicalPath="/privacy/autoledger"
+  appPageHref="/apps/autoledger"
 >
   <section id="scope">
     <h2>1. Scope (Web FE, Backend API &amp; Android)</h2>
     <p>
-      This Privacy Policy applies to the <strong>Garage POS</strong> software suite developed by {SITE.legalEntity},
-      including the <strong>Garage-Pos-FE</strong> web dashboard, the <strong>Garage-Pos-BE</strong> REST backend
-      (<code>/api/v1</code>), and the <strong>GaragePosMobile</strong> Android application (
-      <code>com.nebulatech.garagepos</code>).
+      This Privacy Policy applies to the <strong>AutoLedger</strong> software suite developed by {SITE.legalEntity},
+      including the <strong>AutoLedger Web</strong> dashboard, the <strong>AutoLedger</strong> REST backend
+      (<code>/api/v1</code>), and the <strong>AutoLedger</strong> Android application (
+      <code>com.r2ops.autoledger</code>).
     </p>
     <p>
-      Garage POS is a business operations platform used by automotive repair workshops and service centers to manage job
+      AutoLedger is a business operations platform used by automotive repair workshops and service centers to manage job
       cards, parts inventory, billing, cash drawers, and customer repair updates. The respective workshop operator acts as
-      the data controller for customer and vehicle records entered into their Garage POS instance.
+      the data controller for customer and vehicle records entered into their AutoLedger instance.
     </p>
   </section>
 
   <section id="data-collected">
     <h2>2. Operational Data Processed</h2>
-    <p>When authorized workshop staff use Garage POS, the backend database processes the following operational data:</p>
+    <p>When authorized workshop staff use AutoLedger, the backend database processes the following operational data:</p>
     <ul>
       <li>
         <strong>Staff User Accounts:</strong> Staff names, usernames/emails, hashed passwords, and role assignments
@@ -75,12 +75,12 @@ const glance = [
     <h2>3. Authentication, Tokens &amp; Cookies</h2>
     <ul>
       <li>
-        <strong>Access &amp; Refresh Tokens:</strong> Garage POS authenticates staff via short-lived Bearer JWT access
+        <strong>Access &amp; Refresh Tokens:</strong> AutoLedger authenticates staff via short-lived Bearer JWT access
         tokens and strictly necessary <code>httpOnly</code> refresh cookies (<code>/api/v1/auth/refresh</code>), managed
         on Android via <code>PersistentCookieJar</code>.
       </li>
       <li>
-        <strong>Zero Advertising Cookies:</strong> Garage POS does not use third-party advertising cookies, analytics
+        <strong>Zero Advertising Cookies:</strong> AutoLedger does not use third-party advertising cookies, analytics
         trackers, or cross-site behavioral profiling.
       </li>
     </ul>
@@ -91,7 +91,7 @@ const glance = [
     <ul>
       <li>
         <strong>Network Access (<code>INTERNET</code>):</strong> Required by the Android app and Web frontend to
-        communicate over HTTPS with the configured Garage POS backend API.
+        communicate over HTTPS with the configured AutoLedger backend API.
       </li>
       <li>
         <strong>Camera (Web Barcode Scanner — Optional):</strong> On the web frontend, if a staff user opens the
@@ -138,7 +138,7 @@ const glance = [
   <section id="contact">
     <h2>8. Contact &amp; Support</h2>
     <p>
-      For technical support, security disclosures, or privacy questions regarding Garage POS, contact{' '}
+      For technical support, security disclosures, or privacy questions regarding AutoLedger, contact{' '}
       <strong>{SITE.legalEntity}</strong> at <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>.
     </p>
   </section>

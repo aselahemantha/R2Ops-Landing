@@ -54,8 +54,8 @@ npm run build    # Output static HTML to ./dist
 
 This project is built with **Astro 5** (`output: 'static'` → `./dist`) and ships with a multi-stage `Dockerfile` (`nginx:alpine` + `docker/nginx.conf`) and `.github/workflows/deploy.yml`.
 
-### 1. Configure Dokploy (`https://panel.r2ops.com`)
-1. Create a new **Application** inside your project.
+### 1. Configure Dokploy
+1. In your Dokploy dashboard, create a new **Application** inside your project.
 2. Under **General**, set **Source Type** to **Docker**:
    - **Docker Image:** `ghcr.io/aselahemantha/r2ops-landing:latest`
    - **Registry URL:** `ghcr.io`
@@ -67,6 +67,7 @@ This project is built with **Astro 5** (`output: 'static'` → `./dist`) and shi
 
 ### 2. Add GitHub Repository Secrets
 In `https://github.com/aselahemantha/R2Ops-Landing` → **Settings → Secrets and variables → Actions**, add:
+- `DOKPLOY_URL` (your Dokploy base URL, e.g. `https://your-dokploy-domain.com`)
 - `DOKPLOY_API_KEY`
 - `DOKPLOY_APP_ID`
 
