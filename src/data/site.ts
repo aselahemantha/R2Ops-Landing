@@ -24,7 +24,7 @@ export const LEGAL_DATES = {
 } as const;
 
 export const CONTACT = {
-  email: 'asela.hemantha.p@gmail.com',
+  email: 'support@r2ops.com',
   githubUrl: 'https://github.com/aselahemantha',
   githubHandle: '@aselahemantha',
   upworkUrl: 'https://www.upwork.com/freelancers/~01413e60383025ce58',
