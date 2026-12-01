@@ -4,10 +4,10 @@ import { CONTACT, LEGAL_DATES, SITE } from '@/data/site';
 
 const toc = [
   { id: 'overview', label: '1. 100% Offline Architecture' },
-  { id: 'notification-disclosure', label: '2. Bank Notification Listener Disclosure' },
+  { id: 'notification-disclosure', label: '2. Bank Notification Listener & Teach Parser' },
   { id: 'encryption', label: '3. AES-256 Encryption & Screen Privacy' },
   { id: 'permissions', label: '4. Permissions & What We Never Request' },
-  { id: 'backups-exports', label: '5. Encrypted Backups & CSV Exports' },
+  { id: 'backups-exports', label: '5. Encrypted Backups (.trbak) & CSV Exports' },
   { id: 'third-parties', label: '6. Zero Third-Party SDKs or Ads' },
   { id: 'deletion', label: '7. Data Retention & Deletion' },
   { id: 'contact', label: '8. Contact & Policy Updates' },
@@ -15,9 +15,9 @@ const toc = [
 
 const glance = [
   { label: 'Network Access', value: 'Zero INTERNET Permission' },
-  { label: 'Database Encryption', value: 'AES-256 SQLCipher + Keystore' },
+  { label: 'Database Encryption', value: 'SQLCipher AES-256 + Keystore' },
   { label: 'SMS Permission', value: 'Never Requests READ_SMS' },
-  { label: 'Cloud / Analytics', value: 'None (100% On-Device)' },
+  { label: 'Backups & Exports', value: 'AES-256-GCM (.trbak) & CSV' },
 ];
 ---
 
@@ -25,7 +25,7 @@ const glance = [
   appName="Tranche"
   pageTitle={`Tranche Privacy Policy | ${SITE.brandName}`}
   description="Privacy Policy for Tranche (com.r2ops.tranche) — 100% offline, encrypted credit card & installment tracker."
-  packageOrScope="com.r2ops.tranche"
+  packageOrScope="com.r2ops.tranche · v1.1"
   platformBadge="Android App (100% Offline)"
   effectiveDate={LEGAL_DATES.effectiveDate}
   lastUpdated={LEGAL_DATES.lastUpdated}
@@ -38,19 +38,21 @@ const glance = [
   <section id="overview">
     <h2>1. 100% Offline Architecture</h2>
     <p>
-      <strong>Tranche</strong> (<code>com.r2ops.tranche</code>), built by {SITE.legalEntity}, is
-      a privacy-first personal finance utility for tracking credit card installment plans, monthly deductions, and
-      amortization schedules.
+      <strong>Tranche</strong> (<code>com.r2ops.tranche</code>), built by {SITE.legalEntity}, is a privacy-first
+      personal finance app for tracking credit card installment plans, monthly deductions, and payoff timelines.
     </p>
     <p>
-      Tranche does <strong>not</strong> declare Android’s <code>INTERNET</code> permission. Because the app has
-      no network capability, your card profiles, installment amounts, merchant names, and bank alerts cannot be uploaded
-      to any server or third party.
+      Tranche does <strong>not</strong> declare Android’s <code>INTERNET</code> permission. Because the app has zero
+      network capability, all data stays exclusively on your device—including card profiles (masked to only the last 4
+      digits), installment plans, monthly schedules, detected alert queue items, custom parser rules, and app
+      preferences (default currency across <code>USD</code>, <code>LKR</code>, <code>EUR</code>, <code>GBP</code>,{' '}
+      <code>INR</code>, <code>AED</code>, <code>AUD</code>, and <code>CAD</code>, theme mode, reminder lead days, and
+      quiet hours).
     </p>
   </section>
 
   <section id="notification-disclosure">
-    <h2>2. Bank Notification Listener Disclosure (Prominent Notice)</h2>
+    <h2>2. Bank Notification Listener &amp; Teach Parser</h2>
     <p>
       Tranche offers an <strong>optional</strong> auto-detection feature powered by Android’s{' '}
       <code>BankNotificationListenerService</code> (<code>BIND_NOTIFICATION_LISTENER_SERVICE</code>):
@@ -58,7 +60,7 @@ const glance = [
     <ul>
       <li>
         <strong>Strictly Opt-In:</strong> Auto-detection is disabled by default and requires explicit user consent and
-        manual activation inside Android System Settings.
+        manual activation inside Android System Settings after reviewing the in-app Prominent Privacy Disclosure.
       </li>
       <li>
         <strong>What Is Read Locally:</strong> When enabled, the listener inspects incoming bank or card alert
@@ -66,13 +68,18 @@ const glance = [
         deductions, statements, or payments.
       </li>
       <li>
-        <strong>Share-to-App Alternative:</strong> You can leave Notification Access off completely and instead use
-        Android’s <em>Share</em> sheet (<code>ACTION_SEND</code>) to forward individual SMS or alert text to
-        Tranche manually, or enter plans by hand.
+        <strong>On-Device Teach Parser:</strong> If a bank message does not match a built-in pattern, you can teach
+        Tranche custom sender and field rules directly on your phone. Custom templates are stored locally inside your
+        encrypted database and never leave your device.
       </li>
       <li>
-        <strong>Zero Transmission:</strong> Notification text is processed transiently in memory on your phone and is never
-        sent over any network.
+        <strong>Share-to-Tranche Alternative:</strong> You can leave Notification Access off completely and instead use
+        Android’s <em>Share</em> sheet (<code>ACTION_SEND</code>) to send individual alert text to Tranche manually, or
+        add cards and plans by hand.
+      </li>
+      <li>
+        <strong>Zero Transmission:</strong> Notification text is processed strictly on your device and is never uploaded
+        to any server or third party.
       </li>
     </ul>
   </section>
@@ -81,18 +88,20 @@ const glance = [
     <h2>3. AES-256 Encryption &amp; Screen Privacy</h2>
     <ul>
       <li>
-        <strong>SQLCipher AES-256 Database:</strong> All installment plans, cards, and parsed review queue items are
-        stored in an encrypted Room database protected by SQLCipher, with the encryption passphrase secured via the{' '}
-        <strong>Android Keystore</strong>.
+        <strong>SQLCipher AES-256 Database (<code>tranche_encrypted.db</code>):</strong> All cards, installment plans,
+        amortization schedules, review queue messages, and parser templates are stored in an encrypted Room database
+        protected by SQLCipher. The database passphrase is protected by an{' '}
+        <strong>Android Keystore</strong> hardware-backed secret key using <code>AES/GCM/NoPadding</code>.
       </li>
       <li>
         <strong>System Cloud Backup Disabled:</strong> The Android manifest explicitly sets{' '}
-        <code>android:allowBackup="false"</code> so raw app data is excluded from automatic unencrypted OS backups.
+        <code>android:allowBackup="false"</code> so private database and preference files are excluded from automatic
+        unencrypted system backups.
       </li>
       <li>
-        <strong>Biometric Lock &amp; FLAG_SECURE:</strong> You can enable fingerprint/face unlock and{' '}
-        <code>FLAG_SECURE</code> screen protection to block screenshots and hide sensitive numbers in Android’s Recent
-        Apps switcher.
+        <strong>Biometric / PIN Lock &amp; FLAG_SECURE:</strong> You can enable fingerprint or device PIN unlock on open,
+        as well as <code>FLAG_SECURE</code> screen protection to block screenshots and hide sensitive numbers in
+        Android’s Recent Apps switcher.
       </li>
     </ul>
   </section>
@@ -101,41 +110,51 @@ const glance = [
     <h2>4. Permissions &amp; What We Never Request</h2>
     <ul>
       <li>
-        <code>POST_NOTIFICATIONS</code>: Used exclusively to fire local installment deduction and due-date reminders via
-        WorkManager.
+        <code>POST_NOTIFICATIONS</code>: Used exclusively to deliver local deduction and due-date reminders scheduled
+        via WorkManager (respecting optional Overnight Quiet Hours from 10 PM to 7 AM).
       </li>
       <li>
         <code>BIND_NOTIFICATION_LISTENER_SERVICE</code> (Optional): Used only if you explicitly opt into automatic bank
-        notification parsing.
+        notification detection.
       </li>
       <li>
         <strong>Permissions Never Requested:</strong> Tranche never requests <code>READ_SMS</code>,{' '}
-        <code>RECEIVE_SMS</code>, <code>INTERNET</code>, Contacts, or Location permissions.
+        <code>RECEIVE_SMS</code>, <code>INTERNET</code>, Contacts, Location, or Camera permissions.
       </li>
     </ul>
   </section>
 
   <section id="backups-exports">
-    <h2>5. Encrypted Backups &amp; CSV Exports</h2>
+    <h2>5. Encrypted Backups (<code>.trbak</code>) &amp; CSV Exports</h2>
     <p>
-      Tranche lets you generate local CSV exports or password-protected encrypted backups to a storage location
-      you choose via Android’s file picker. Once exported, safeguarding that file is under your control.
+      Tranche lets you export your installment plans to a local CSV file or create a password-protected encrypted backup
+      (<code>.trbak</code>) saved to any folder you pick using Android’s system file picker.
     </p>
+    <ul>
+      <li>
+        Backup files are encrypted locally using <strong>AES-256-GCM</strong> with a key derived from your chosen
+        password via <strong>PBKDF2</strong> (65,536 iterations).
+      </li>
+      <li>
+        Once saved, you remain in full control of where you store or restore your exported CSV or <code>.trbak</code>{' '}
+        files.
+      </li>
+    </ul>
   </section>
 
   <section id="third-parties">
     <h2>6. Zero Third-Party SDKs or Ads</h2>
     <p>
-      Tranche contains no advertising SDKs, no crash-reporting telemetry, no analytics trackers, and no external
-      API calls.
+      Tranche contains no advertising SDKs, no crash-reporting telemetry, no usage analytics trackers, and no external
+      network calls.
     </p>
   </section>
 
   <section id="deletion">
     <h2>7. Data Retention &amp; Deletion</h2>
     <p>
-      All records remain on your device until you remove them. You can wipe all data at any time using the{' '}
-      <strong>Clear All Data</strong> option in Settings or by uninstalling Tranche.
+      All records remain on your device until you delete them. You can permanently erase all cards, plans, schedules,
+      and detected messages at any time using <strong>Clear All Data</strong> in Settings or by uninstalling Tranche.
     </p>
   </section>
 

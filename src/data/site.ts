@@ -20,7 +20,7 @@ export const SITE = {
 
 export const LEGAL_DATES = {
   effectiveDate: 'November 29, 2026',
-  lastUpdated: 'November 29, 2026',
+  lastUpdated: 'December 1, 2026',
 } as const;
 
 export const CONTACT = {

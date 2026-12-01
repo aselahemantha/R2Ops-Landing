@@ -182,49 +182,62 @@ html[data-app-theme='lumi'] button[class*="bg-[var(--accent)]"] {
 }
 
 /* ========================================================
-   TRANCHE THEME — ROYAL VIOLET & LAVENDER (LIGHT & DARK)
+   TRANCHE THEME — WARM TACTILE INDIE LOGIC (LIGHT & DARK)
    ======================================================== */
 html[data-app-theme='tranche'] {
-  --bg: #fef7ff;
-  --surface: #ffffff;
-  --surface-elevated: #f3ebf7;
-  --border: #e7e0eb;
-  --border-strong: #cbc4d2;
-  --text: #1d1a22;
-  --text-muted: #494551;
-  --accent: #4f378a;
-  --accent-strong: #381e72;
-  --accent-soft: #e9ddff;
-  --accent-fg: #ffffff;
-  --grid-line: rgba(79, 55, 138, 0.06);
+  --bg: #f3ece1;
+  --surface: #fffefa;
+  --surface-elevated: #e7dec9;
+  --border: #c9bc9f;
+  --border-strong: #2d2926;
+  --text: #231f1c;
+  --text-muted: #5d564e;
+  --accent: #755b00;
+  --accent-strong: #5a4600;
+  --accent-soft: #f9e498;
+  --accent-fg: #1a1614;
+  --grid-line: rgba(45, 41, 38, 0.055);
 }
 
 html.dark[data-app-theme='tranche'] {
-  --bg: #141218;
-  --surface: #1d1b20;
-  --surface-elevated: #2b2930;
-  --border: #36343b;
-  --border-strong: #49454f;
-  --text: #e6e0e9;
-  --text-muted: #cac4d0;
-  --accent: #cfbcff;
-  --accent-strong: #e9ddff;
-  --accent-soft: rgba(207, 188, 255, 0.16);
-  --accent-fg: #381e72;
-  --grid-line: rgba(207, 188, 255, 0.05);
+  --bg: #141210;
+  --surface: #221e1b;
+  --surface-elevated: #312b26;
+  --border: #4f463e;
+  --border-strong: #7a6f64;
+  --text: #f7f2ea;
+  --text-muted: #c9bfb3;
+  --accent: #f5c833;
+  --accent-strong: #f9e498;
+  --accent-soft: #524317;
+  --accent-fg: #1a1614;
+  --grid-line: rgba(245, 239, 230, 0.05);
 }
 
 html[data-app-theme='tranche'] .surface-card {
-  box-shadow: 0 4px 20px rgba(79, 55, 138, 0.08);
+  border: 1.5px solid #2d2926;
+  box-shadow: 3px 3px 0 #2d2926;
 }
 
 html.dark[data-app-theme='tranche'] .surface-card {
-  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
+  border: 1.5px solid #6e645a;
+  box-shadow: 3px 3px 0 #080706;
 }
 
 html[data-app-theme='tranche'] a[class*="bg-[var(--accent)]"],
 html[data-app-theme='tranche'] button[class*="bg-[var(--accent)]"] {
-  box-shadow: 0 4px 14px rgba(79, 55, 138, 0.24);
+  background-color: #f5c833;
+  color: #1a1614;
+  border: 1.5px solid #2d2926;
+  box-shadow: 2px 2px 0 #2d2926;
+}
+
+html.dark[data-app-theme='tranche'] a[class*="bg-[var(--accent)]"],
+html.dark[data-app-theme='tranche'] button[class*="bg-[var(--accent)]"] {
+  background-color: #f5c833;
+  color: #1a1614;
+  border: 1.5px solid #f5efe6;
+  box-shadow: 2px 2px 0 #080706;
 }
 
 /* ========================================================

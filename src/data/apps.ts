@@ -222,45 +222,46 @@ export const APPS: AppItem[] = [
     platformLabel: 'Android App',
     badge: 'Under Development · Offline',
     description:
-      'Keep every credit card installment plan, monthly EMI, and payoff date organized in one place. Tranche works completely offline with zero internet access so your financial details stay strictly yours.',
+      'Keep every credit card installment plan, monthly EMI, and payoff date organized in one warm, clutter-free board. Tranche works completely offline with zero internet access so your financial details stay strictly yours.',
     highlights: [
-      'See total monthly card commitments and remaining payoffs at a glance',
-      'Optional bank alert detection without reading your private SMS inbox',
-      'Works 100% offline with encrypted storage and screen privacy',
+      'See total monthly card commitments, upcoming dues, and remaining payoffs at a glance',
+      'Optional bank alert detection plus on-device Teach Parser rules without SMS inbox access',
+      '100% offline with AES-256 encrypted storage, encrypted .trbak backups, and screen privacy',
     ],
     features: [
       {
-        title: 'All Cards & Plans in One Place',
+        title: 'All Cards & Plans on One Board',
         description:
-          'View every active credit card installment, total monthly deduction, and how many months remain on each purchase.',
+          'View monthly commitments, dues in the next 7 days, ending-soon plans, and visual payoff timelines across 8 supported currencies.',
       },
       {
-        title: 'Smart Alert Helper (Your Choice)',
+        title: 'Smart Alert Helper & Teach Parser',
         description:
-          'Let the app detect bank card alert notifications automatically—or share single alert messages manually—without ever granting full SMS inbox access.',
+          'Detect bank notifications locally or teach Tranche custom bank patterns right on your phone—without ever granting full SMS inbox access.',
       },
       {
-        title: 'Clear Payoff Schedules & Reminders',
+        title: 'Weekly Calendar & Quiet Reminders',
         description:
-          'Check upcoming due dates on a monthly calendar and get timely local reminders before each card statement or deduction.',
+          'Inspect scheduled deductions across a weekly window and monthly calendar, with local alerts that respect your overnight quiet hours.',
       },
       {
-        title: '100% Offline & Encrypted',
+        title: '100% Offline & Encrypted Vault',
         description:
-          'Built with no internet permission at all, keeping every card number and installment amount encrypted locally on your device.',
+          'Built with zero internet permission, keeping your masked card profiles, plans, and schedules inside an AES-256 encrypted local database.',
       },
       {
-        title: 'Screen Privacy & Biometric Lock',
+        title: 'Biometric Lock & Screen Privacy',
         description:
-          'Protect sensitive balances with fingerprint/face unlock and automatic hiding in your phone’s recent apps switcher.',
+          'Protect balances with fingerprint or device PIN unlock and automatic hiding in Android’s recent apps switcher.',
       },
       {
-        title: 'Backups & CSV Export',
+        title: 'Encrypted Backups & CSV Export',
         description:
-          'Export your installment schedule to a spreadsheet or create password-protected backup files whenever you switch phones.',
+          'Export installment schedules to CSV or save password-protected .trbak backups so switching phones stays private and effortless.',
       },
     ],
     detailUrl: '/apps/tranche',
+    icon: '/screenshots/installment-pulse/icon.svg',
     privacyUrl: '/privacy/tranche',
     privacySummary:
       'Tranche has zero internet access, zero ads, and keeps all card and installment records encrypted on your phone.',
@@ -268,27 +269,27 @@ export const APPS: AppItem[] = [
     screenshots: [
       {
         src: '/screenshots/installment-pulse/screen-1.png',
-        alt: 'Tranche Overview dashboard showing monthly commitment cards, local card setup, and upcoming dues',
-        title: 'Overview & Card Setup',
-        caption: 'See monthly LKR commitments, upcoming dues in the next 7 days, and local-only card setup.',
+        alt: 'Tranche Board dashboard showing monthly commitment cards, 7-day dues, ending plans, and card setup',
+        title: 'Overview Board & Metrics',
+        caption: 'Track monthly commitments, upcoming 7-day dues, and ending-soon plans in one tactile dashboard.',
       },
       {
         src: '/screenshots/installment-pulse/screen-2.png',
-        alt: 'Tranche Plans List screen with merchant search, category filters, and export controls',
-        title: 'Installment Plans Hub',
-        caption: 'Filter active and completed plans by card or category, sort by due date, and export schedules.',
+        alt: 'Tranche Plans screen with merchant search, active and completed filters, and CSV export button',
+        title: 'Installment Plans Tracker',
+        caption: 'Filter active or completed plans by card or category, sort by due date, and export to CSV.',
       },
       {
         src: '/screenshots/installment-pulse/screen-3.png',
         alt: 'Tranche Payment Schedule Calendar showing monthly commitment total and weekly deduction window',
         title: 'Payment Schedule Calendar',
-        caption: 'Check monthly installment totals and inspect scheduled card deductions across each week.',
+        caption: 'See total monthly commitments and tap any day in the weekly deduction window to inspect charges.',
       },
       {
         src: '/screenshots/installment-pulse/screen-4.png',
-        alt: 'Tranche Settings screen showing reminder timing, quiet hours, biometric lock, and screen privacy toggles',
-        title: 'Privacy & Reminder Settings',
-        caption: 'Configure quiet hours, biometric or PIN lock, screen switcher privacy, and on-device alert detection.',
+        alt: 'Tranche Settings screen showing reminder lead time, quiet hours, biometric lock, screen privacy, and Bank Notification Listener',
+        title: 'Privacy & Control Settings',
+        caption: 'Manage quiet hours, biometric or PIN app lock, screen switcher privacy, and on-device detection.',
       },
     ],
   },
