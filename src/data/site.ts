@@ -10,7 +10,7 @@ export const SITE = {
     'R²Ops designs and builds reliable Android apps, business tools, and custom web platforms—crafted to be fast, private, and simple to use.',
   domain: 'https://r2ops.com',
   // LOGO SWAP: Replace `public/logo.svg` directly, OR point `logoPath` to `/logo.png` / `/logo.webp`.
-  logoPath: '/logo.svg',
+  logoPath: '/logo.jpg',
   logoAlt: 'R²Ops Studio Logo',
   legalEntity: 'R²Ops',
   location: 'Sri Lanka · Remote Worldwide',

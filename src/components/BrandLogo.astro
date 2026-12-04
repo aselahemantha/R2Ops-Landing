@@ -8,9 +8,9 @@ interface Props {
 const { size = 'md' } = Astro.props;
 
 const imgClasses = {
-  sm: 'h-8 w-auto',
-  md: 'h-9 w-auto',
-  lg: 'h-11 w-auto',
+  sm: 'h-9 w-9',
+  md: 'h-10 w-10',
+  lg: 'h-12 w-12',
 }[size];
 ---
 
@@ -22,6 +22,6 @@ const imgClasses = {
   <img
     src={SITE.logoPath}
     alt={SITE.logoAlt}
-    class={`${imgClasses} rounded-lg object-contain transition-transform duration-200 group-hover:scale-105`}
+    class={`${imgClasses} rounded-lg border border-[var(--border)] object-cover transition-transform duration-200 group-hover:scale-105`}
   />
 </a>
